@@ -90,9 +90,6 @@ HOP_LAGS = (0, 10)
 QDIST_CAP = 3500.0                             # "no low link within 3 km" is coded as 3,500 m
 
 # ---- M1: lasso logistic regression ----
-LASSO_MULTS = (10, 30, 100, 300, 1000, 3000, 10000)   # (saga grid; replaced by LASSO_FRACS, see lassofit.py)
-LASSO_MAX_ITER = 200
-LASSO_TOL = 1e-4
 # Penalty grid per row: lambda = frac x lambda_max of the final fit rows (lambda_max = every input is 0), from strong
 # to weak; the same lambda in every fit (folds and final), so the penalty per row never changes with the row count.
 LASSO_FRACS = (0.5, 0.2, 0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001)

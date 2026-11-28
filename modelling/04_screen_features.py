@@ -36,7 +36,7 @@ for sub in subsets:
             if fam == "LR":
                 Xf, _ = lasso_matrix(fit, cols)
                 sc = Scaler(Xf)
-                m = fit_logistic(sc(Xf), fit["y"].to_numpy(), C=np.inf, l1=False)
+                m = fit_logistic(sc(Xf), fit["y"].to_numpy())
                 Xc, _ = lasso_matrix(chk, cols)
                 s = m.predict_proba(sc(Xc))[:, 1]
             else:
