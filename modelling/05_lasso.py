@@ -74,7 +74,7 @@ for k, (fit, chk) in enumerate(fold_frames(fit_all)):      # fit_all = train day
     y1, y2 = fit["y"].to_numpy(), chk["y"].to_numpy()
     log(f"fold {k + 1}: fit {len(y1):,} rows, check {len(y2):,}")
     cv.append(path(X1, y1, X2, y2))
-    pm = fit_logistic(X1, y1, C=np.inf, l1=False)
+    pm = fit_logistic(X1, y1)
     plain.append(ap(y2, pm.predict_proba(X2)[:, 1]))
     log(f"   plain logistic regression (scikit-learn lbfgs): PR-AUC {plain[-1]:.4f}")
     del X1, X2, fit, chk
@@ -89,7 +89,7 @@ fin = path(Xfs, yf, keep=True)
 m1 = fin[best]["model"]
 p_fit = m1.predict_proba(Xfs)[:, 1]
 log(f"mean predicted chance on the fit rows {p_fit.mean():.4f} vs base rate {yf.mean():.4f}")
-pm_all = fit_logistic(Xfs, yf, C=np.inf, l1=False)
+pm_all = fit_logistic(Xfs, yf)
 Xv, _ = lasso_matrix(val, cols)
 Xvs = sc_all(Xv, inplace=True)
 sv, sv_plain = m1.predict_proba(Xvs)[:, 1], pm_all.predict_proba(Xvs)[:, 1]

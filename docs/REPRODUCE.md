@@ -41,7 +41,8 @@ The data are not in the repository: the raw files are several GB.
 ## Part 1: how to reproduce
 
 1. **Set up Python** (3.10 or newer): `./setup_env.sh` on Linux, `setup_env.bat` on Windows. This creates `.venv`
-   from `requirements.txt`.
+   from `requirements.txt`. The exact versions we tested with are in `requirements.lock.txt`
+   (`pip install -r requirements.lock.txt` installs exactly those).
 2. **Get the raw data.** LTA serves only the current state, so the raw files cannot be downloaded again. Take them
    from our archive (see "Data" above):
 
@@ -111,6 +112,17 @@ On a system without `systemd-run` (macOS, Windows), run the scripts of `run_all.
 `results/tables/06_rf_cv_cache.json` and does not fit the grid again. This keeps a new run equal to the frozen run,
 including its choice of `max_features` 0.6 (Part 3 notebook, section 5). The Part 3 notebook fits the grid afresh. Delete the
 file to tune again with the scripts: the tie rule then picks 0.35, and the numbers after it change a little.
+
+**What a new run gives.** We ran everything on a new copy of this repository on 28-29 Nov 2026 (new Python
+environment, the steps above in order, about 4.5 hours):
+- The model tables built from the raw files are the same files, byte for byte, as the published ones.
+- Both baselines, the lasso and the main forest give the same validation scores as the saved results (the largest
+  difference is below 0.000000001).
+- The forests of the extra checks can differ a little. The largest difference is the 30-minute forest: validation
+  PR-AUC 0.2320 in the new run against 0.2313 saved (on AYE + CTE 0.170 against 0.172). All other scores agree to 3
+  decimals or better. Fitting the 30-minute forest twice now gives the same forest both times; we did not find why
+  the saved one differs. No conclusion depends on it.
+- The test week was not read in this run.
 
 **The test week.** The settings and a hash of every model file were frozen on 25 Nov 2026 (`results/freeze.json`).
 The test week was then scored once by `modelling/10_test.py` (`results/tables/10_test.md`). `results/TEST_OPENED.log`

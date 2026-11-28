@@ -4,14 +4,12 @@ AI disclosure: drafted with Claude (Anthropic) on 25 Nov 2026; log in AI_USE.md.
 """
 from __future__ import annotations
 
-import math
 import warnings
 
 import numpy as np
 import polars as pl
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.svm import l1_min_c
 
 import features as F
 import settings as S
@@ -124,7 +122,7 @@ class Scaler:
         self.sd = np.where(sd > 0, sd, 1.0)
 
     def __call__(self, X: np.ndarray, inplace: bool = False) -> np.ndarray:
-        """float32 result without float64 temporaries (saga keeps float32; lbfgs converts itself)."""
+        """float32 result without float64 temporaries."""
         Z = X if inplace else X.copy()
         Z -= self.mu.astype(np.float32)
         Z /= self.sd.astype(np.float32)
@@ -157,25 +155,11 @@ def tree_matrix(df: pl.DataFrame, cols: list[str]) -> np.ndarray:
 
 # ------------------------------------------------------------------------------------------------ fitting
 
-def fit_logistic(Xs: np.ndarray, y: np.ndarray, C: float, l1: bool, warm=None):
-    """l1=True: lasso (saga, intercept not penalised). l1=False: plain logistic regression (lbfgs, no penalty)."""
+def fit_logistic(Xs: np.ndarray, y: np.ndarray):
+    """Plain logistic regression, no penalty (scikit-learn lbfgs). The lasso itself is fitted by lassofit.py."""
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        if l1:
-            m = LogisticRegression(l1_ratio=1.0, solver="saga", C=C, max_iter=S.LASSO_MAX_ITER, tol=S.LASSO_TOL,
-                                   warm_start=warm is not None, random_state=S.SEED)
-            if warm is not None:
-                m.coef_, m.intercept_ = warm.coef_.copy(), warm.intercept_.copy()
-                m.classes_ = warm.classes_
-        else:
-            m = LogisticRegression(C=np.inf, solver="lbfgs", max_iter=2000, tol=1e-6)
-        m.fit(Xs, y)
-    return m
-
-
-def c_for(lam_per_row: float, n: int) -> float:
-    """Keep the penalty per row fixed across fits of different size: lambda = 1 / (C n)."""
-    return 1.0 / (lam_per_row * n)
+        return LogisticRegression(C=np.inf, solver="lbfgs", max_iter=2000, tol=1e-6).fit(Xs, y)
 
 
 def neg_subsample(y: np.ndarray, keep: float, seed: int) -> np.ndarray:

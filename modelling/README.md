@@ -101,6 +101,9 @@ Shared code:
 
 ## Notes
 
+- The code hashes in `results/freeze.json` are those of the code files as they were at the freeze. The files were
+  later moved into this folder layout and tidied (paths, comments, unused code removed), so their hashes no longer
+  match. The hashes of the model files do match, and `10_test.py` checks exactly those before it scores anything.
 - `06_random_forest.py` reads its saved tuning scores from `results/tables/06_rf_cv_cache.json` and does not fit
   the grid again. This keeps a new run equal to the frozen run, including its choice of `max_features` 0.6 (0.35 and
   0.6 tie; see the Part 3 notebook, section 5). The Part 3 notebook fits the grid afresh. Delete the file to tune again: the
@@ -109,8 +112,10 @@ Shared code:
   with plain `python`.
 - The model files were saved with scikit-learn 1.9.1. Another version may not open them. In that case run the
   scripts again.
-- A forest fitted with several threads has the same trees each time, but its scores can differ in the last digit.
-  That can move a PR-AUC in about the 6th decimal.
+- A new run gives the same scores as the saved results for the baselines, the lasso and the main forest. The
+  forests of the extra checks (`08_secondary.py`, `14_validation_windows.py`) can differ a little; the largest
+  difference seen is the 30-minute forest (validation PR-AUC 0.2320 against 0.2313 saved). See
+  `docs/REPRODUCE.md`, "What a new run gives".
 - In `results/tables/14_validation_windows.json`, twelve forest settings of the two-window scheme have no pooled
   score. The saved run took their window scores from the same forests fitted earlier. A new run of the script fits
   them itself and fills the pooled scores in.

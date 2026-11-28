@@ -90,7 +90,7 @@ for names in (("BASE",), ("BASE", "NORM"), ("BASE", "NORM", "HOP"), ("BASE", "NO
         G += Xc.T @ Xc
     ev = np.linalg.eigvalsh(G / n)
     rank = int((ev > 1e-6 * ev.max()).sum())
-    m = fit_logistic(Xf, yf, C=np.inf, l1=False)
+    m = fit_logistic(Xf, yf)
     dev = -2.0 * loglik(yf, proba(m, Xf))
     Xv, _ = lasso_matrix(val, c)
     pv = proba(m, sc(Xv, inplace=True))[main]
