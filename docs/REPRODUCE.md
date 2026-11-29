@@ -35,7 +35,7 @@ The data are not in the repository: the raw files are several GB.
     Unzip it into `work/data_build/`. It is only needed to run the test week again (see "The test week" below).
 - **Raw files:** `data_raw/` (whole network) and `data_raw_expressway/` (expressway pages). They are archived each
   night to the Google Drive folder `SLDS_1.3_raw`, one file per collector and day, with `MANIFEST.csv` and
-  `SHA256SUMS.txt`. [TEAM: say here how the instructor gets access to the Drive folder.]
+  `SHA256SUMS.txt`. The folder is shared by link (view only); the link is given to the instructor with the report.
 - **Documentation:** `DATA.md`.
 
 ## Part 1: how to reproduce
