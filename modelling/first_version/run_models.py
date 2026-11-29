@@ -168,7 +168,7 @@ def main() -> None:
     args = parse_args()
     random.seed(args.seed)
     np.random.seed(args.seed)
-    project_root = Path(__file__).resolve().parent
+    project_root = Path(__file__).resolve().parents[2]   # this file is in modelling/first_version/
     data_path = find_data(project_root, args.data)
     data = pd.read_parquet(data_path)
     if args.max_rows is not None:

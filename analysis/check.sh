@@ -2,7 +2,7 @@
 # Daily health check for both LTA collectors on the Linux PC. Read-only.
 #   lta-collector             whole network + other feeds, key LTA_ACCOUNT_KEY   -> data_raw/
 #   lta-collector-expressway  expressway pages only,      key LTA_ACCOUNT_KEY2  -> data_raw_expressway/
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."      # this file is in analysis/; the paths below start at the project folder
 for pair in "lta-collector:data_raw" "lta-collector-expressway:data_raw_expressway"; do
   svc=${pair%%:*}; dir=${pair#*:}
   echo "== $svc ($dir) =="

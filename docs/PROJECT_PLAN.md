@@ -1,5 +1,8 @@
 # Project 1.3 plan: recurring vs unusual congestion
 
+> **This is the working plan of October and November 2026, kept for the record.** Its open check boxes were never
+> updated. What was built in the end is described in `README.md` and `docs/REPRODUCE.md`.
+
 42.510 Statistical Learning for Data Science · Team: [team name] · Version 4, Wed 18 Nov 2026: Python only (v3: 15 Nov; v2: 14 Oct; v1: 13 Oct)
 Prepared by the project lead (drafted with Claude; logged in `AI_USE.md`)
 

@@ -11,7 +11,7 @@
 # Pings HC_PING_URL3 (Healthchecks "SLDS upload") if it is set in .Renviron. Log: archive_raw/upload.log
 # Remote: gdrive:SLDS_1.3_raw unless SLDS_REMOTE is set. Only rclone copy / check are used.
 set -uo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."      # this file is in analysis/; the paths below start at the project folder
 export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
 REMOTE=${SLDS_REMOTE:-gdrive:SLDS_1.3_raw}
 RC=(rclone --checksum --bwlimit 4M --transfers 4 --retries 5 --low-level-retries 20 --stats-one-line --stats 0 -v)
