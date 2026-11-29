@@ -58,7 +58,7 @@ The same steps as scripts, the test-week rules and every file are described in *
 - **Model tables (about 200 MB):** on the Releases page of this repository, with checksums. Unzip them into the
   project folder.
 - **Raw files (about 9 GB):** archived on Google Drive. LTA serves only the current state, so they cannot be
-  downloaded again from LTA. [TEAM: say here how the instructor gets access to the Drive folder.]
+  downloaded again from LTA. The folder is shared by link (view only); the link is given to the instructor with the report.
 - **What the data are and how they were built:** `DATA.md`.
 
 Contains information from LTA DataMall (Traffic Speed Bands, Traffic Incidents, VMS/EMAS, Estimated Travel Times,

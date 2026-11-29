@@ -14,6 +14,11 @@ the file that holds the detail. Numbers come from the build record (`docs/model_
 | MOM public holidays 2026 (data.gov.sg dataset `d_149b61ad0a22f61c09dc80f2df5bbec8`) | which days are public holidays | `analysis/get_context_data.py` | first on 13 Oct 2026; refreshed with each nightly run |
 | MOE school terms and LTA F1 road closures | calendar columns kept for information | typed in from the official pages named in `analysis/get_context_data.py` | 13 Oct 2026 (MOE), 10 Oct 2026 (F1) |
 
+**Flood alerts.** The PUB flood-alert feed was polled every 5 minutes. From 16 Oct to 20 Nov, 9,479 of the 10,159
+polls succeeded, and every one of them returned no alert. The 680 failed polls are almost all from 12 to 14 Nov,
+when that collector was down. So incident reports are the only event data used to interpret results. Source:
+`expressway_log_feeds.csv` in the folder `lta_fetch_logs/` of the raw archive.
+
 **Licence.** Contains information from LTA DataMall and from NEA rainfall and MOM public holiday data accessed
 from data.gov.sg, which are made available under the terms of the Singapore Open Data Licence version 1.0
 (https://data.gov.sg/open-data-licence).
