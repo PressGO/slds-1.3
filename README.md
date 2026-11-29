@@ -55,8 +55,12 @@ The same steps as scripts, the test-week rules and every file are described in *
 
 ## Data
 
-- **Model tables (about 200 MB):** on the Releases page of this repository, with checksums. Unzip them into the
-  project folder.
+- **Model tables:** two zip files on the Releases page of this repository (release `data-v4`), with checksums.
+  They hold the data after the raw files are cleaned and before the inputs of Part 2 are added.
+  - `data_processed_v4.zip` (214 MB): the training and validation sets, in `data_processed/model/train.parquet`
+    (the column `split` says which). Unzip it in the project folder.
+  - `test_week_build.zip` (248 MB): the same build with the test set, `model/test.parquet` (16 to 20 Nov).
+    Unzip it into `work/data_build/`. It is only needed to run the test week again.
 - **Raw files (about 9 GB):** archived on Google Drive. LTA serves only the current state, so they cannot be
   downloaded again from LTA. The folder is shared by link (view only); the link is given to the instructor with the report.
 - **What the data are and how they were built:** `DATA.md`.
