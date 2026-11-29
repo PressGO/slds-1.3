@@ -113,16 +113,23 @@ On a system without `systemd-run` (macOS, Windows), run the scripts of `run_all.
 including its choice of `max_features` 0.6 (Part 3 notebook, section 5). The Part 3 notebook fits the grid afresh. Delete the
 file to tune again with the scripts: the tie rule then picks 0.35, and the numbers after it change a little.
 
-**What a new run gives.** We ran everything on a new copy of this repository on 28-29 Nov 2026 (new Python
-environment, the steps above in order, about 4.5 hours):
+**What a new run gives.** We ran everything on a new copy of this repository twice: on 28-29 Nov 2026, and again on
+29 Nov 2026 after the folders were tidied and the notebooks simplified (each time a new Python environment and the
+steps above in order; about 4.5 hours). Both runs gave the same picture:
 - The model tables built from the raw files are the same files, byte for byte, as the published ones.
+- The new environment has the package versions of `requirements.lock.txt`.
 - Both baselines, the lasso and the main forest give the same validation scores as the saved results (the largest
-  difference is below 0.000000001).
+  difference is below 0.000000001). The Part 3 notebook checks this itself and stops if it is not so.
+- The Part 1 and Part 2 notebooks print the same text as the saved ones.
 - The forests of the extra checks can differ a little. The largest difference is the 30-minute forest: validation
-  PR-AUC 0.2320 in the new run against 0.2313 saved (on AYE + CTE 0.170 against 0.172). All other scores agree to 3
-  decimals or better. Fitting the 30-minute forest twice now gives the same forest both times; we did not find why
-  the saved one differs. No conclusion depends on it.
-- The test week was not read in this run.
+  PR-AUC 0.2320 in a new run against 0.2313 saved (on AYE + CTE 0.170 against 0.172, and its precision at the top 1%
+  there 0.202 against 0.207). Both new runs give the same 30-minute forest; we did not find why the saved one differs.
+  No conclusion depends on it.
+- One fit of the forest's tuning grid in the Part 3 notebook differs in the fourth decimal (0.3141 against 0.3142);
+  the chosen setting is the same. All other scores agree to 3 decimals or better.
+- A new run of `modelling/run_all.sh` writes new freeze files, with the time of that run, so the Part 4 notebook then
+  prints that time. The freeze record of the reported test run is the one in this repository.
+- The test week was not read in these runs.
 
 **The test week.** The settings and a hash of every model file were frozen on 25 Nov 2026 (`results/freeze.json`).
 The test week was then scored once by `modelling/10_test.py` (`results/tables/10_test.md`). `results/TEST_OPENED.log`
