@@ -98,7 +98,7 @@ with the project's Python.
 | Step | What | Time | Reads |
 |---|---|---|---|
 | Part 2 | `notebooks/part2_eda_and_feature_engineering.ipynb`: the EDA, then the engineered inputs with their checks | 2 min | train and validation days |
-| Part 3 | `notebooks/part3_models.ipynb`: baselines, lasso and forest from tuning to the validation week; it stops unless its models equal the frozen ones; then the saved test-week result | about 1 hour, 14 GB of memory | train and validation days |
+| Part 3 | `notebooks/part3_models.ipynb`: the two baselines, the lasso and the forest in ten short steps, from tuning to the validation week; it stops unless its validation scores equal the saved ones; then the saved test-week result | about 40 minutes, 14 GB of memory | train and validation days |
 | Part 4 | `notebooks/part4_summary.ipynb`: the results in one place. It builds the report's tables and figures from the saved result files and fits no model | under a minute | `results/`, and the validation scores written by Part 3 |
 
 The notebooks are the walk-through. The same pipeline as scripts is in `modelling/` (see `modelling/README.md`):

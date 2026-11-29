@@ -49,7 +49,7 @@ The whole project is in Python (3.10 or newer).
 3. Run the model scripts once: `modelling/run_all.sh` (about 2 hours, 14 GB of memory; Linux). The notebooks
    compare themselves with what these scripts save. On another system, run the same scripts in the same order.
 4. Open the notebooks in `notebooks/` in order and run all cells. Parts 1, 2 and 4 take a few minutes each; Part 3
-   takes about an hour. Part 1 also needs the raw files.
+   takes about 40 minutes. Part 1 also needs the raw files.
 
 The same steps as scripts, the test-week rules and every file are described in **`docs/REPRODUCE.md`**.
 
