@@ -34,13 +34,15 @@ Get the code from GitHub (https://github.com/PressGO/slds-1.3; done 16 Oct 2026)
 
 ```
 slds-1.3/
-├── README.md  AI_USE.md  PROJECT_PLAN.md  DECISIONS.md  .gitignore  check.sh  build_processed.sh  upload_raw.sh
+├── README.md  AI_USE.md  DATA.md  .gitignore  build_processed.sh
 ├── requirements.txt  setup_env.bat  setup_env.sh   (Python environment: Windows / Linux)
-├── 01_windows_collector_monitor.ipynb  02_linux_collector_health.ipynb  03_visuals.ipynb
 ├── analysis/   lta_collector.py  get_context_data.py  00_check_sources.py  archive_raw.py  verify_raw.py
+│               check.sh  upload_raw.sh           (health check and nightly backup of the collectors)
 │               build_data.py  data_settings.py  data_steps.py  test_data_steps.py  verify_data.py
-├── report/  slides/                          (empty for now, .gitkeep)
-└── docs/       LINUX_SETUP_FOR_CLAUDE_CODE.md (this file)  data_rules.md  model_data/
+├── notebooks/  collector/ (01_windows_collector_monitor, 02_linux_collector_health)  03_visuals  part1 ... part4
+├── modelling/  results/  figures/            (the models, their saved results and figures; added 28 Nov)
+├── report/  slides/                          (empty, .gitkeep)
+└── docs/       LINUX_SETUP_FOR_CLAUDE_CODE.md (this file)  REPRODUCE.md  DECISIONS.md  PROJECT_PLAN.md  data_rules.md  model_data/
 ```
 
 ```bash
@@ -174,7 +176,7 @@ sudo systemctl enable --now lta-collector-expressway
 systemctl status lta-collector-expressway --no-pager
 ```
 
-`~/slds-1.3/check.sh` reports on both services.
+`~/slds-1.3/analysis/check.sh` reports on both services.
 
 ## Step 5: Never sleep, suspend or hibernate
 
@@ -232,10 +234,10 @@ df -h ~                                       # free space
 
 ## Step 8: Daily health-check command
 
-`check.sh` is in the repo. It is read-only and reports on both services: active or not, files saved today, heartbeat age, last error, the last hour's speed-band fetches by status, disk use and CPU temperature.
+`analysis/check.sh` is in the repo. It is read-only and reports on both services: active or not, files saved today, heartbeat age, last error, the last hour's speed-band fetches by status, disk use and CPU temperature.
 
 ```bash
-~/slds-1.3/check.sh
+~/slds-1.3/analysis/check.sh
 ```
 
 A healthy hour: `lta-collector` about 12 `ok`/`ok_flagged` rows; `lta-collector-expressway` about 30 rows; no `probe_failed` or `fetch_failed`; heartbeats under 2 minutes.
@@ -243,7 +245,7 @@ A healthy hour: `lta-collector` about 12 `ok`/`ok_flagged` rows; `lta-collector-
 ## Step 9: Final checks (report results to the user)
 
 - [ ] `systemctl is-enabled lta-collector lta-collector-expressway` prints `enabled` twice; `systemctl is-active` on both prints `active` twice.
-- [ ] After 15 minutes, `check.sh` shows 2–3 new snapshots and a heartbeat under 2 minutes.
+- [ ] After 15 minutes, `analysis/check.sh` shows 2–3 new snapshots and a heartbeat under 2 minutes.
 - [ ] Both Healthchecks checks are green.
 - [ ] `systemctl status sleep.target` is masked.
 - [ ] Automatic updates are disabled.
@@ -255,7 +257,7 @@ A healthy hour: `lta-collector` about 12 `ok`/`ok_flagged` rows; `lta-collector-
 | Task | Command |
 |---|---|
 | Are they running? | `systemctl status lta-collector lta-collector-expressway` |
-| Health check | `~/slds-1.3/check.sh` |
+| Health check | `~/slds-1.3/analysis/check.sh` |
 | Live log | `journalctl -u lta-collector -f` or `-u lta-collector-expressway -f` (Ctrl+C stops watching, not the collector) |
 | Collectors' own logs | `tail -n 30 ~/slds-1.3/data_raw/logs/collector.log` and `~/slds-1.3/data_raw_expressway/logs/collector.log` |
 | Restart both (e.g. after `git pull`) | `sudo systemctl restart lta-collector lta-collector-expressway` |

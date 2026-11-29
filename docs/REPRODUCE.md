@@ -15,12 +15,12 @@ The folders follow the list in the course brief (section 6.2):
 | `data_processed/`: analysis-ready data | not in the repository (see "Data"); documented in `DATA.md` and `docs/model_data/` |
 | `R/`: functions or reusable code | `analysis/data_settings.py`, `analysis/data_steps.py` (data); `modelling/settings.py`, `common.py`, `features.py`, `modeldata.py`, `lassofit.py`, `segments.py`, `plotstyle.py` (models) |
 | `analysis/`: ordered scripts or notebooks | `notebooks/part1` to `part4` (the walk-through, in order); the same steps as scripts: `analysis/build_data.py`, then `modelling/01_eda.py` to `16_classifiers_and_roc.py` |
-| `figures/`: final figures made by code | `figures/report/` (the report's figures), `figures/notebooks/` (drawn by the four notebooks), `figures/pipeline/` (drawn by the scripts in `modelling/`); the four pictures directly in `figures/` come from `03_visuals.ipynb` |
+| `figures/`: final figures made by code | `figures/report/` (the report's figures), `figures/notebooks/` (drawn by the four notebooks), `figures/pipeline/` (drawn by the scripts in `modelling/`); the four maps and diagrams of `notebooks/03_visuals.ipynb` are in `figures/notebooks/` too |
 | `report/` | the report is submitted separately and is not in this repository; its three figures are in `figures/report/` |
 | `slides/` | not written yet |
 | `AI_USE.md` | `AI_USE.md` |
 
-The notebooks at the top of the folder (`01_`, `02_`, `03_`) are the collector monitors and the maps of the raw data.
+`notebooks/03_visuals.ipynb` has the maps of the raw data, and `notebooks/collector/` the two notebooks we used to watch the collectors.
 
 ## Data
 
@@ -69,12 +69,12 @@ needs the raw files.
 
 | Path | What it does | How to run |
 |---|---|---|
-| `analysis/lta_collector.py` | Collects the LTA DataMall feeds around the clock into `data_raw/`: Traffic Speed Bands at each LTA update (about every 5 minutes), plus incidents, VMS, travel times, road works and road openings. Python standard library only. Retries failed requests, and pauses to the next hour if LTA's rate limit is hit | a systemd service on Linux (`docs/LINUX_SETUP_FOR_CLAUDE_CODE.md`); on Windows through `01_windows_collector_monitor.ipynb` |
+| `analysis/lta_collector.py` | Collects the LTA DataMall feeds around the clock into `data_raw/`: Traffic Speed Bands at each LTA update (about every 5 minutes), plus incidents, VMS, travel times, road works and road openings. Python standard library only. Retries failed requests, and pauses to the next hour if LTA's rate limit is hit | a systemd service on Linux (`docs/LINUX_SETUP_FOR_CLAUDE_CODE.md`); on Windows through `notebooks/collector/01_windows_collector_monitor.ipynb` |
 | `analysis/lta_collector.py --mode expressway` | The second collector, with a second key: only the pages that hold the 2,598 expressway links, every 2 minutes, into `data_raw_expressway/`. It catches updates that one fetch can miss, because LTA's pages lag each other | a second systemd service |
-| `check.sh`, `02_linux_collector_health.ipynb` | Health checks of both collectors: service, heartbeat, fetches per hour, failures, disk | `./check.sh` |
+| `analysis/check.sh`, `notebooks/collector/02_linux_collector_health.ipynb` | Health checks of both collectors: service, heartbeat, fetches per hour, failures, disk | `analysis/check.sh` |
 | `analysis/get_context_data.py` | NEA 5-minute rainfall by date, MOM public holidays, MOE school terms | `python analysis/get_context_data.py` |
 | `analysis/00_check_sources.py` | One-off check of every source before collection started | done on 13 and 16 Oct 2026 |
-| `upload_raw.sh`, `analysis/archive_raw.py`, `analysis/verify_raw.py` | Nightly archive of the raw files (one file per collector and day, with checksums), and the check of a download | cron on the Linux PC; `verify_raw.py` by hand |
+| `analysis/upload_raw.sh`, `analysis/archive_raw.py`, `analysis/verify_raw.py` | Nightly archive of the raw files (one file per collector and day, with checksums), and the check of a download | cron on the Linux PC; `verify_raw.py` by hand |
 | `analysis/build_data.py` | Raw files to model tables (data version 4). Rebuilds everything from scratch, checks every step, and stops with `CHECK FAILED` if a check fails | through `build_processed.sh` |
 | `analysis/data_settings.py` | Every setting of the data pipeline in one place: dates, splits, the label rule, look-backs | read only |
 | `analysis/data_steps.py` | The steps of the pipeline as small functions: cleaning, link list, neighbours, joining roads, normal level, labels, inputs | used by `build_data.py` and by the Part 1 notebook |
@@ -84,7 +84,7 @@ needs the raw files.
 | `DATA.md` | The data sheet: sources, licence, unit, inclusion rules, how the table is built, quality checks, limitations | read |
 | `docs/data_rules.md` | Every rule behind the tables, in words | read |
 | `docs/model_data/` | The record of the build: column guide (`README.md`), every check (`build_info.json`), days (`days.csv`), checksums | read |
-| `DECISIONS.md` | The dated design and collection decisions | read |
+| `docs/DECISIONS.md` | The dated design and collection decisions | read |
 
 ## Parts 2 to 4: how to reproduce
 
@@ -144,13 +144,13 @@ freeze record), unzip `test_week_build.zip` into `work/data_build/`, then run
 | Path | What it holds |
 |---|---|
 | `notebooks/part2_*.ipynb`, `part3_*.ipynb`, `part4_*.ipynb` | The three walk-through notebooks, saved with their outputs |
-| `03_visuals.ipynb` | Maps and time-space diagrams of the raw speed bands, saved with its outputs |
+| `notebooks/03_visuals.ipynb` | Maps and time-space diagrams of the raw speed bands, saved with its outputs |
 | `modelling/` | The pipeline as numbered scripts (`01_eda.py` to `16_classifiers_and_roc.py`) and its shared code (`settings.py`, `common.py`, `features.py`, `modeldata.py`, `lassofit.py`, `segments.py`, `plotstyle.py`). `modelling/README.md` lists what each script does and which days it reads |
 | `results/` | Small result files kept with the code: the freeze records, `TEST_OPENED.log`, and `tables/` (one Markdown and one JSON file per script) |
 | `figures/` | Every figure, made by code: `report/` (the report's three figures), `notebooks/` (drawn by the four notebooks), `pipeline/` (drawn by the scripts in `modelling/`) |
 | `work/` | Large files rebuilt by the scripts (engineered inputs, fitted models, saved scores). Not in the repository |
-| `run_models.py` | The team's first version of the models (25 Nov): the two baselines, a logistic model and a forest on the 53 build inputs, with validation PR-AUC. Kept as it was; the final pipeline is `modelling/` |
-| `CONTRIBUTIONS.md` | Who did what [TEAM: to fill in] |
+| `modelling/first_version/run_models.py` | The team's first version of the models (25 Nov): the two baselines, a logistic model and a forest on the 53 build inputs, with validation PR-AUC. Kept as it was, except the one line that finds the project folder; the final pipeline is the numbered scripts in `modelling/` |
+| `docs/CONTRIBUTIONS.md` | Who did what [TEAM: to fill in] |
 
 ## Collecting
 
