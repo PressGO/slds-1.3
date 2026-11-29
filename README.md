@@ -49,14 +49,18 @@ The whole project is in Python (3.10 or newer).
 3. Run the model scripts once: `modelling/run_all.sh` (about 2 hours, 14 GB of memory; Linux). The notebooks
    compare themselves with what these scripts save. On another system, run the same scripts in the same order.
 4. Open the notebooks in `notebooks/` in order and run all cells. Parts 1, 2 and 4 take a few minutes each; Part 3
-   takes about an hour. Part 1 also needs the raw files.
+   takes about 40 minutes. Part 1 also needs the raw files.
 
 The same steps as scripts, the test-week rules and every file are described in **`docs/REPRODUCE.md`**.
 
 ## Data
 
-- **Model tables (about 200 MB):** on the Releases page of this repository, with checksums. Unzip them into the
-  project folder.
+- **Model tables:** two zip files on the Releases page of this repository (release `data-v4`), with checksums.
+  They hold the data after the raw files are cleaned and before the inputs of Part 2 are added.
+  - `data_processed_v4.zip` (214 MB): the training and validation sets, in `data_processed/model/train.parquet`
+    (the column `split` says which). Unzip it in the project folder.
+  - `test_week_build.zip` (248 MB): the same build with the test set, `model/test.parquet` (16 to 20 Nov).
+    Unzip it into `work/data_build/`. It is only needed to run the test week again.
 - **Raw files (about 9 GB):** archived on Google Drive. LTA serves only the current state, so they cannot be
   downloaded again from LTA. The folder is shared by link (view only); the link is given to the instructor with the report.
 - **What the data are and how they were built:** `DATA.md`.
