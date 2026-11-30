@@ -18,10 +18,16 @@ RULES, FIXED BEFORE THE RUN (30 Nov, before any result of this script was seen):
   (c) How many onsets there are per update, and the best precision and recall that ANY ranking could reach with the
       same list size (a list longer than the number of onsets must hold false alarms).
   (d) One threshold on the score for the whole week that gives the same number of alerts as the top-2% rule. This is
-      a comparison only. OUR RULE STAYS the list of fixed size: it is the decision metric of our approved proposal
-      ("precision at a fixed alert budget"), its size was set on the validation week and frozen on 25 Nov before the
-      test week was opened, and nothing is changed after the test.
+      a comparison only. OUR RULE STAYS the list of fixed size. Our proposal assesses "precision among the
+      highest-ranked alerts", so that staff "can prioritise a limited number of alerts", and our plan made this a
+      fixed share of the links at each update (docs/PROJECT_PLAN.md). Its size was set on the validation week and
+      frozen on 25 Nov before the test week was opened, and nothing is changed after the test.
   (e) Links on both models' lists against links on one list only.
+ADDED AFTER A REVIEW (30 Nov, after the results of (a) to (e) had been seen; the rule below was written before the
+check was run):
+  (f) In (d) the threshold is set and scored on the same four days, which can flatter it. So the threshold is also set
+      on the first two validation days only (10 and 11 Nov: as many alerts there as the top-2% rule gives there) and
+      both rules are then scored on the other two days (12 and 13 Nov).
 Train and validation days only; the test week is not read.
 
 Run (from modelling/, after 07 and 10; about 1 min):
@@ -83,7 +89,8 @@ out["test_week"] = {"rows": test["main|RF"]["rows"], "onsets": test["main|RF"]["
                     "updates": TEST_HOURS * 12, "confusion": cm_test}
 n_up = TEST_HOURS * 12
 lines += ["## 1. Test week (16-20 Nov), training roads: the confusion matrix at the top 2% of links per update", "",
-          f"{test['main|RF']['rows']:,} rows that are not unusual now, {test['main|RF']['onsets']:,} onsets, {n_up} updates. "
+          f"{test['main|RF']['rows']:,} rows that are not unusual now, {test['main|RF']['onsets']:,} onsets, {n_up} update times "
+          f"(5 days x {n_up // 5}). "
           "Worked out from `10_test.json` (hits = recall x onsets; false alarms = false alarms per hour x 80 hours); "
           f"a rule that never alerts is {100 * cm_test['RF']['accuracy_never_alert']:.2f}% accurate.", ""]
 lines += md_table(cm_rows(cm_test), CM_HEAD)
@@ -147,19 +154,32 @@ for k in ("RF", "Lasso"):
     near = rows_fa.join(near, on=["LinkID", "t"], how="left").with_columns(pl.col("near").fill_null(False))["near"].to_numpy()
     in_time = (cls[fa] <= 1)
     fa_out[k] = {"false_alarms": n_fa, "classes": {c: int(n) for c, n in zip(CLASSES, counts)},
+                 "some_slowing_on_the_link": int((cls[fa] <= 3).sum()),                    # classes 1 to 4
                  "neighbour_within_500m_unusual_at_target": int(near.sum()),
-                 "near_miss_in_time_or_space": int((in_time | near).sum()),
-                 "nothing_nearby_in_time_or_space": int((~in_time & ~near).sum()),
-                 "any_slowing_at_all": int((cls[fa] <= 3).sum())}
+                 "unusual_within_15min_or_500m": int((in_time | near).sum()),              # classes 1 and 2, or a neighbour
+                 "no_unusual_within_15min_or_500m": int((~in_time & ~near).sum())}
     for c, n in zip(CLASSES, counts):
         fa_tab.append([MODEL_LABEL[k], c, f"{n:,}", f"{n / n_fa:.1%}"])
+    some = int((cls[fa] <= 3).sum())
+    fa_tab.append([MODEL_LABEL[k], "SOME SLOWING ON THE LINK (the first four classes together)", f"{some:,}", f"{some / n_fa:.1%}"])
     fa_tab.append([MODEL_LABEL[k], "(separately) a link within 500 m was unusually slow at the target time", f"{int(near.sum()):,}", f"{near.mean():.1%}"])
-    fa_tab.append([MODEL_LABEL[k], "(together) unusually slow within 15 min of the target time, or a link within 500 m was", f"{int((in_time | near).sum()):,}", f"{(in_time | near).mean():.1%}"])
+    fa_tab.append([MODEL_LABEL[k], "AN UNUSUAL SLOWDOWN CLOSE BY (the first two classes, or a link within 500 m)", f"{int((in_time | near).sum()):,}", f"{(in_time | near).mean():.1%}"])
 out["false_alarms_validation"] = fa_out
 lines += ["## 3. What happened after a false alarm (validation week, top 2%)", "",
           "A false alarm is an alert for which the link was not unusually slow 15 min later. The classes are exclusive and "
-          "in the order of the script header.", ""]
-lines += md_table(fa_tab, ["model", "what happened on the link", "false alarms", "share"]) + [""]
+          "in the order of the script header. We use two summary figures, each with one name:", "",
+          "- **some slowing on the link**: the first four classes together (the link itself was slower than normal at or "
+          "near the target time);",
+          "- **an unusual slowdown close by**: the link itself was unusually slow within 15 min of the target time (the "
+          "first two classes), or a link within 500 m was unusually slow at the target time.", ""]
+lines += md_table(fa_tab, ["model", "what happened on the link", "false alarms", "share"])
+lines += ["", "Notes. (1) In the third class the low reading is never followed or led by a second one. This follows from the "
+          "label rule: two low readings in a row make the link unusually slow, and that is a hit or one of the first two "
+          f"classes. (2) The table of rows ends at 21:55, so for {1 - known15.mean():.1%} of the scored rows (the last three "
+          "updates of a day) the readings after the target time are not in it. There they count as \"no\", so the first "
+          "class can only be a little too small. (3) `11_diagnostics.md` (section B) sorts the same "
+          f"{fa_out['RF']['false_alarms']:,} false alarms of the forest by the situation at the time of the alert (what the "
+          "model saw); this table sorts them by what happened afterwards.", ""]
 
 # by hour of the day (forest and lasso)
 hour = v["t"].dt.hour().to_numpy()
@@ -178,7 +198,8 @@ for h in range(6, 22):
                   f"{rec['RF']['alerts'] / rec['updates']:.1f}", f"{rec['RF']['TP'] / rec['updates']:.1f}", f"{rec['RF']['FP'] / rec['updates']:.1f}",
                   f"{rec['RF']['precision']:.1%}", f"{rec['RF']['recall']:.1%}", f"{rec['Lasso']['precision']:.1%}", f"{rec['Lasso']['recall']:.1%}"])
 out["by_hour_validation"] = by_hour
-lines += ["## 4. By hour of the day (validation week)", ""]
+lines += ["## 4. By hour of the day (validation week)", "",
+          "The hour is the hour of the alert (the update time t); the target time is 15 min later.", ""]
 lines += md_table(hrows, ["hour", "onsets per update", "onset rate", "forest: alerts per update", "hits per update", "false alarms per update",
                           "forest precision", "forest recall", "lasso precision", "lasso recall"]) + [""]
 
@@ -230,17 +251,49 @@ out["one_threshold_validation"]["RF_cut_in_false_alarms"] = cut_fa
 lines += ["", f"With one threshold the forest's alerts per update range from {p_['min']} to {p_['max']} (median {p_['median']:.0f}, 90th percentile {p_['p90']:.0f}); "
           f"{p_['updates_without_alert']} updates have none. The frozen rule keeps the workload constant; the threshold follows the traffic. "
           f"For the forest the threshold gives {gain_hits:.0%} more hits and {cut_fa:.0%} fewer false alarms.", "",
+          "In this table the threshold is set and scored on the same four days, so its gain may be a little optimistic. "
+          "The check below sets it on two days and scores it on the other two.", ""]
+
+# (f) the threshold set on 10-11 Nov and scored on 12-13 Nov (added after a review; rule in the header)
+day = v["t"].dt.date().to_numpy()
+days = [d.astype(object) for d in np.unique(day)]                           # the four validation days, as dates
+assert len(days) == 4, days
+first, second = np.isin(day, np.unique(day)[:2]), np.isin(day, np.unique(day)[2:])
+split_out, srow = {"set_on": [str(d) for d in days[:2]], "scored_on": [str(d) for d in days[2:]]}, []
+for k in ("RF", "Lasso"):
+    s = v[NAMES[k]].to_numpy()
+    tau = np.sort(s[first])[::-1][int(alert[k][first].sum()) - 1]           # as many alerts on days 1-2 as the frozen rule
+    cm2 = lambda a: rates(int((a & y & second).sum()), int((a & ~y & second).sum()), int((~a & y & second).sum()), int((~a & ~y & second).sum()))
+    split_out[k] = {"top_share": cm2(alert[k]), "threshold": cm2(s >= tau)}
+    for name, rr in (("top 2% of links per update (frozen rule)", split_out[k]["top_share"]),
+                     (f"one threshold, set on {days[0]:%d} and {days[1]:%d %b}", split_out[k]["threshold"])):
+        srow.append([MODEL_LABEL[k], name, f"{rr['alerts']:,}", f"{rr['TP']:,}", f"{rr['FP']:,}", f"{rr['FN']:,}", f"{rr['precision']:.1%}", f"{rr['recall']:.1%}"])
+out["one_threshold_split_days_validation"] = split_out
+a_, b_ = split_out["RF"]["top_share"], split_out["RF"]["threshold"]
+lines += [f"**The same comparison out of sample** (threshold set on {days[0]:%d} and {days[1]:%d %b}, both rules scored on "
+          f"{days[2]:%d} and {days[3]:%d %b}):", ""]
+lines += md_table(srow, ["model", "rule", "alerts", "hits", "false alarms", "misses", "precision", "recall"])
+rate1, rate2 = float(y[first].mean()), float(y[second].mean())
+split_out["onset_rate_set_days"], split_out["onset_rate_scored_days"] = rate1, rate2
+lines += ["", f"On the two later days the forest's threshold gives {b_['alerts']:,} alerts against {a_['alerts']:,} for the list "
+          f"({b_['alerts'] / a_['alerts'] - 1:+.0%}), {b_['TP']:,} hits against {a_['TP']:,} ({b_['TP'] / a_['TP'] - 1:+.0%}) and "
+          f"{b_['FP']:,} false alarms against {a_['FP']:,} ({b_['FP'] / a_['FP'] - 1:+.0%}). So out of sample the threshold still "
+          f"finds more onsets, with a slightly higher precision ({b_['precision']:.1%} against {a_['precision']:.1%}), but it does "
+          f"NOT cut the number of false alarms. The two later days had more onsets ({rate2:.2%} of the rows against {rate1:.2%}), "
+          "and a threshold then sends more alerts: it does not fix the workload.", ""]
+lines += [
           "**Our choice, and why.** We keep the list of fixed size (the top 2% of the scored links at each update), and we report the "
           "threshold as a comparison only.", "",
-          "1. *It is the decision metric of our approved proposal.* An operations centre can follow up only a limited number of alerts at "
-          "a time, so \"precision at a fixed alert budget\" was fixed before any modelling (proposal; `docs/PROJECT_PLAN.md`).",
+          "1. *It follows our proposal and our plan.* The proposal assesses \"precision among the highest-ranked alerts\", so that staff "
+          "\"can prioritise a limited number of alerts\". Our plan made this a fixed share of the links at each update "
+          "(`docs/PROJECT_PLAN.md`). The proposal does not rule a threshold out.",
           "2. *It was fixed before the test.* The size of the list was set on the validation week and frozen on 25 November "
           "(`results/freeze.json`), before the test week was opened. This comparison was made after the freeze. Changing the rule "
           "after the test week has been scored would not be an honest test, so the test-week results use the frozen rule only.",
-          f"3. *It gives a steady workload.* The list holds about the same number of links at every update. One threshold gives between "
-          f"{p_['min']} and {p_['max']} alerts per update.",
-          "4. *A threshold needs costs.* Where to put it depends on what a miss and a false alarm cost the operator (section 4 of "
-          "`16_classifiers_and_roc.md`), and we do not know those costs.", "",
+          f"3. *It gives a steady workload.* The list holds about the same number of links at every update. A threshold set by a weekly "
+          f"number of alerts lets the workload swing between {p_['min']} and {p_['max']} alerts per update.",
+          "4. *The other way to set a threshold needs costs.* A threshold can also be set by what a miss and a false alarm cost the "
+          "operator (section 4 of `16_classifiers_and_roc.md`). We do not know those costs.", "",
           "What the comparison shows is the price of that choice: in quiet minutes the list holds weak cases, and in busy minutes it "
           "leaves out strong ones. A probability threshold, or a list whose size follows the traffic, is our first recommendation for "
           "a next version.", ""]
@@ -254,7 +307,7 @@ out["both_lists_validation"] = both_out
 lines += ["## 7. Links on both lists (validation week)", ""]
 lines += md_table([[n_, f"{g['alerts']:,}", f"{g['hits']:,}", f"{g['precision']:.1%}"] for n_, g in both_out.items() if isinstance(g, dict)],
                   ["alerts", "number", "hits", "precision"])
-lines += ["", f"Either list together finds {both_out['onsets_on_either_list']:.1%} of the onsets.", ""]
+lines += ["", f"The two lists together find {both_out['onsets_on_either_list']:.1%} of the onsets.", ""]
 
 # ------------------------------------------------------------------------------------------------ figure
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.2, 3.9), gridspec_kw={"width_ratios": [1.15, 1]})

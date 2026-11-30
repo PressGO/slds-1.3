@@ -4,7 +4,7 @@ Rules fixed in the script header before the run. The test-week part uses the sav
 
 ## 1. Test week (16-20 Nov), training roads: the confusion matrix at the top 2% of links per update
 
-1,636,522 rows that are not unusual now, 20,499 onsets, 960 updates. Worked out from `10_test.json` (hits = recall x onsets; false alarms = false alarms per hour x 80 hours); a rule that never alerts is 98.75% accurate.
+1,636,522 rows that are not unusual now, 20,499 onsets, 960 update times (5 days x 192). Worked out from `10_test.json` (hits = recall x onsets; false alarms = false alarms per hour x 80 hours); a rule that never alerts is 98.75% accurate.
 
 | score | hits (TP) | false alarms (FP) | misses (FN) | rightly left alone (TN) | precision | recall | false positive rate | F1 | accuracy | false alarms per hit |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -29,7 +29,10 @@ Per update, the forest's list holds 34.6 links: 8.1 hits and 26.4 false alarms, 
 
 ## 3. What happened after a false alarm (validation week, top 2%)
 
-A false alarm is an alert for which the link was not unusually slow 15 min later. The classes are exclusive and in the order of the script header.
+A false alarm is an alert for which the link was not unusually slow 15 min later. The classes are exclusive and in the order of the script header. We use two summary figures, each with one name:
+
+- **some slowing on the link**: the first four classes together (the link itself was slower than normal at or near the target time);
+- **an unusual slowdown close by**: the link itself was unusually slow within 15 min of the target time (the first two classes), or a link within 500 m was unusually slow at the target time.
 
 | model | what happened on the link | false alarms | share |
 |---|---|---|---|
@@ -38,17 +41,23 @@ A false alarm is an alert for which the link was not unusually slow 15 min later
 | M2 random forest | one low reading at the target time or 5 min before (a dip) | 784 | 4.2% |
 | M2 random forest | 1 to 1.5 bands below normal at the target time | 4,011 | 21.6% |
 | M2 random forest | not slower than normal at the target time | 9,795 | 52.8% |
+| M2 random forest | SOME SLOWING ON THE LINK (the first four classes together) | 8,752 | 47.2% |
 | M2 random forest | (separately) a link within 500 m was unusually slow at the target time | 5,016 | 27.0% |
-| M2 random forest | (together) unusually slow within 15 min of the target time, or a link within 500 m was | 6,936 | 37.4% |
+| M2 random forest | AN UNUSUAL SLOWDOWN CLOSE BY (the first two classes, or a link within 500 m) | 6,936 | 37.4% |
 | M1 lasso | unusually slow 5 to 15 min after the target time | 1,629 | 8.7% |
 | M1 lasso | unusually slow 5 or 10 min before the target time, over by then | 1,865 | 10.0% |
 | M1 lasso | one low reading at the target time or 5 min before (a dip) | 767 | 4.1% |
 | M1 lasso | 1 to 1.5 bands below normal at the target time | 3,598 | 19.3% |
 | M1 lasso | not slower than normal at the target time | 10,819 | 57.9% |
+| M1 lasso | SOME SLOWING ON THE LINK (the first four classes together) | 7,859 | 42.1% |
 | M1 lasso | (separately) a link within 500 m was unusually slow at the target time | 5,384 | 28.8% |
-| M1 lasso | (together) unusually slow within 15 min of the target time, or a link within 500 m was | 6,930 | 37.1% |
+| M1 lasso | AN UNUSUAL SLOWDOWN CLOSE BY (the first two classes, or a link within 500 m) | 6,930 | 37.1% |
+
+Notes. (1) In the third class the low reading is never followed or led by a second one. This follows from the label rule: two low readings in a row make the link unusually slow, and that is a hit or one of the first two classes. (2) The table of rows ends at 21:55, so for 1.6% of the scored rows (the last three updates of a day) the readings after the target time are not in it. There they count as "no", so the first class can only be a little too small. (3) `11_diagnostics.md` (section B) sorts the same 18,547 false alarms of the forest by the situation at the time of the alert (what the model saw); this table sorts them by what happened afterwards.
 
 ## 4. By hour of the day (validation week)
+
+The hour is the hour of the alert (the update time t); the target time is 15 min later.
 
 | hour | onsets per update | onset rate | forest: alerts per update | hits per update | false alarms per update | forest precision | forest recall | lasso precision | lasso recall |
 |---|---|---|---|---|---|---|---|---|---|
@@ -88,12 +97,25 @@ A false alarm is an alert for which the link was not unusually slow 15 min later
 
 With one threshold the forest's alerts per update range from 0 to 408 (median 17, 90th percentile 78); 80 updates have none. The frozen rule keeps the workload constant; the threshold follows the traffic. For the forest the threshold gives 29% more hits and 9% fewer false alarms.
 
+In this table the threshold is set and scored on the same four days, so its gain may be a little optimistic. The check below sets it on two days and scores it on the other two.
+
+**The same comparison out of sample** (threshold set on 10 and 11 Nov, both rules scored on 12 and 13 Nov):
+
+| model | rule | alerts | hits | false alarms | misses | precision | recall |
+|---|---|---|---|---|---|---|---|
+| M2 random forest | top 2% of links per update (frozen rule) | 11,077 | 2,342 | 8,735 | 4,736 | 21.1% | 33.1% |
+| M2 random forest | one threshold, set on 10 and 11 Nov | 13,907 | 3,259 | 10,648 | 3,819 | 23.4% | 46.0% |
+| M1 lasso | top 2% of links per update (frozen rule) | 11,077 | 2,286 | 8,791 | 4,792 | 20.6% | 32.3% |
+| M1 lasso | one threshold, set on 10 and 11 Nov | 12,652 | 2,969 | 9,683 | 4,109 | 23.5% | 41.9% |
+
+On the two later days the forest's threshold gives 13,907 alerts against 11,077 for the list (+26%), 3,259 hits against 2,342 (+39%) and 10,648 false alarms against 8,735 (+22%). So out of sample the threshold still finds more onsets, with a slightly higher precision (23.4% against 21.1%), but it does NOT cut the number of false alarms. The two later days had more onsets (1.30% of the rows against 1.07%), and a threshold then sends more alerts: it does not fix the workload.
+
 **Our choice, and why.** We keep the list of fixed size (the top 2% of the scored links at each update), and we report the threshold as a comparison only.
 
-1. *It is the decision metric of our approved proposal.* An operations centre can follow up only a limited number of alerts at a time, so "precision at a fixed alert budget" was fixed before any modelling (proposal; `docs/PROJECT_PLAN.md`).
+1. *It follows our proposal and our plan.* The proposal assesses "precision among the highest-ranked alerts", so that staff "can prioritise a limited number of alerts". Our plan made this a fixed share of the links at each update (`docs/PROJECT_PLAN.md`). The proposal does not rule a threshold out.
 2. *It was fixed before the test.* The size of the list was set on the validation week and frozen on 25 November (`results/freeze.json`), before the test week was opened. This comparison was made after the freeze. Changing the rule after the test week has been scored would not be an honest test, so the test-week results use the frozen rule only.
-3. *It gives a steady workload.* The list holds about the same number of links at every update. One threshold gives between 0 and 408 alerts per update.
-4. *A threshold needs costs.* Where to put it depends on what a miss and a false alarm cost the operator (section 4 of `16_classifiers_and_roc.md`), and we do not know those costs.
+3. *It gives a steady workload.* The list holds about the same number of links at every update. A threshold set by a weekly number of alerts lets the workload swing between 0 and 408 alerts per update.
+4. *The other way to set a threshold needs costs.* A threshold can also be set by what a miss and a false alarm cost the operator (section 4 of `16_classifiers_and_roc.md`). We do not know those costs.
 
 What the comparison shows is the price of that choice: in quiet minutes the list holds weak cases, and in busy minutes it leaves out strong ones. A probability threshold, or a list whose size follows the traffic, is our first recommendation for a next version.
 
@@ -105,5 +127,5 @@ What the comparison shows is the price of that choice: in quiet minutes the list
 | forest only | 8,367 | 917 | 11.0% |
 | lasso only | 8,367 | 786 | 9.4% |
 
-Either list together finds 44.5% of the onsets.
+The two lists together find 44.5% of the onsets.
 

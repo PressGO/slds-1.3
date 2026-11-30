@@ -178,10 +178,10 @@
         "1 to 1.5 bands below normal at the target time": 4011,
         "not slower than normal at the target time": 9795
       },
+      "some_slowing_on_the_link": 8752,
       "neighbour_within_500m_unusual_at_target": 5016,
-      "near_miss_in_time_or_space": 6936,
-      "nothing_nearby_in_time_or_space": 11611,
-      "any_slowing_at_all": 8752
+      "unusual_within_15min_or_500m": 6936,
+      "no_unusual_within_15min_or_500m": 11611
     },
     "Lasso": {
       "false_alarms": 18678,
@@ -192,10 +192,10 @@
         "1 to 1.5 bands below normal at the target time": 3598,
         "not slower than normal at the target time": 10819
       },
+      "some_slowing_on_the_link": 7859,
       "neighbour_within_500m_unusual_at_target": 5384,
-      "near_miss_in_time_or_space": 6930,
-      "nothing_nearby_in_time_or_space": 11748,
-      "any_slowing_at_all": 7859
+      "unusual_within_15min_or_500m": 6930,
+      "no_unusual_within_15min_or_500m": 11748
     }
   },
   "by_hour_validation": {
@@ -574,6 +574,90 @@
     },
     "RF_gain_in_hits": 0.2938669631276636,
     "RF_cut_in_false_alarms": 0.08551248180298698
+  },
+  "one_threshold_split_days_validation": {
+    "set_on": [
+      "2026-11-10",
+      "2026-11-11"
+    ],
+    "scored_on": [
+      "2026-11-12",
+      "2026-11-13"
+    ],
+    "RF": {
+      "top_share": {
+        "TP": 2342,
+        "FP": 8735,
+        "FN": 4736,
+        "TN": 528524,
+        "alerts": 11077,
+        "onsets": 7078,
+        "rows": 544337,
+        "precision": 0.2114290872980049,
+        "recall": 0.3308844306301215,
+        "false_positive_rate": 0.01625845262713142,
+        "specificity": 0.9837415473728686,
+        "accuracy": 0.9752524630881237,
+        "accuracy_never_alert": 0.9869970257395694,
+        "f1": 0.2580005508124484,
+        "false_alarms_per_hit": 3.729718189581554
+      },
+      "threshold": {
+        "TP": 3259,
+        "FP": 10648,
+        "FN": 3819,
+        "TN": 526611,
+        "alerts": 13907,
+        "onsets": 7078,
+        "rows": 544337,
+        "precision": 0.23434241748759618,
+        "recall": 0.46044080248657815,
+        "false_positive_rate": 0.01981911889796169,
+        "specificity": 0.9801808811020383,
+        "accuracy": 0.9734227142376873,
+        "accuracy_never_alert": 0.9869970257395694,
+        "f1": 0.3106028115320467,
+        "false_alarms_per_hit": 3.2672598956735195
+      }
+    },
+    "Lasso": {
+      "top_share": {
+        "TP": 2286,
+        "FP": 8791,
+        "FN": 4792,
+        "TN": 528468,
+        "alerts": 11077,
+        "onsets": 7078,
+        "rows": 544337,
+        "precision": 0.2063735668502302,
+        "recall": 0.32297259112743715,
+        "false_positive_rate": 0.01636268540871349,
+        "specificity": 0.9836373145912866,
+        "accuracy": 0.9750467081973115,
+        "accuracy_never_alert": 0.9869970257395694,
+        "f1": 0.25183145139080143,
+        "false_alarms_per_hit": 3.8455818022747157
+      },
+      "threshold": {
+        "TP": 2969,
+        "FP": 9683,
+        "FN": 4109,
+        "TN": 527576,
+        "alerts": 12652,
+        "onsets": 7078,
+        "rows": 544337,
+        "precision": 0.23466645589630097,
+        "recall": 0.41946877649053405,
+        "false_positive_rate": 0.018022964715342135,
+        "specificity": 0.9819770352846579,
+        "accuracy": 0.9746627548742782,
+        "accuracy_never_alert": 0.9869970257395694,
+        "f1": 0.3009630005068424,
+        "false_alarms_per_hit": 3.2613674637925225
+      }
+    },
+    "onset_rate_set_days": 0.01073125499701165,
+    "onset_rate_scored_days": 0.013002974260430579
   },
   "both_lists_validation": {
     "on both lists": {

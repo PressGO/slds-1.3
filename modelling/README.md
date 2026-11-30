@@ -51,7 +51,7 @@ needs the inputs of 02), then 04 to 09.
 | `14_validation_windows.py` | Course tool: forward validation by windows. The two frozen windows against six windows that add 2 days at a time, for the lasso penalty and the forest settings | train only | about 1 h 40 min |
 | `15_tree_and_importance.py` | Course tools: one decision tree pruned by cost-complexity; out-of-bag error; permutation and impurity importance; lasso odds ratios | train and validation | 50 min |
 | `16_classifiers_and_roc.py` | Course tools: deviance and AIC; ridge and elastic net; LDA and QDA; ROC, AUC and confusion matrices; thresholds from unequal costs | train and validation | 10 min |
-| `17_error_analysis.py` | When the models are wrong: the confusion matrix of the test week at the frozen alert rule (from the saved result file `10_test.json`; no test row is read); on the validation week what happened after a false alarm, the results by hour, the limit of a list of fixed size, a threshold compared with our list, and our choice of rule with its reasons | validation; the saved test results | 1 min |
+| `17_error_analysis.py` | When the models are wrong: the confusion matrix of the test week at the frozen alert rule (from the saved result file `10_test.json`; no test row is read); on the validation week what happened after a false alarm, the results by hour, the limit of a list of fixed size, a threshold compared with our list (also set on two days and scored on the next two), and our choice of rule with its reasons | validation; the saved test results | 1 min |
 | `check_lassofit.py` | Our lasso solver against scikit-learn's | train days 16 to 23 Oct | 1.5 h |
 
 Scripts 14 to 17 are supporting checks. They change no frozen file. Run 14 and 15 before 16; run 17 after 07 and 10.
