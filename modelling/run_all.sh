@@ -22,6 +22,7 @@ systemd-run --user --scope -q -p MemoryMax=14G -E DRY_RUN=1 nice -n 10 $PY 10_te
 # optional, about 1.5 h (scikit-learn's saga is the slow part): cap $PY check_lassofit.py
 # optional supporting checks on the train and validation days (about 2.5 h together; no frozen file changes):
 #   cap $PY 14_validation_windows.py; cap $PY 15_tree_and_importance.py; cap $PY 16_classifiers_and_roc.py
+# after the test week has been scored (1 min; reads the saved test results, no test row): cap $PY 17_error_analysis.py
 echo "Frozen. To open the test week (only with the plan-freeze git tag, or OPEN_TEST_WEEK=yes after the freeze):"
 echo "  OPEN_TEST_WEEK=yes ./build_test_data.sh"
 echo "  systemd-run --user --scope -q -p MemoryMax=14G -E OPEN_TEST_WEEK=yes nice -n 10 $PY 10_test.py"

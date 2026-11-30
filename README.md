@@ -35,7 +35,7 @@ The notebooks are saved with their outputs, so they can be read here without run
 |---|---|
 | `notebooks/` | the four walk-through notebooks, in order; `03_visuals.ipynb` (maps of the raw data); `collector/` (the two notebooks we used to watch the collectors) |
 | `analysis/` | the collector, its health check and nightly backup, and the code that turns the raw files into the model tables |
-| `modelling/` | the models as numbered scripts, `01_eda.py` to `16_classifiers_and_roc.py`; `first_version/` holds the team's first model script |
+| `modelling/` | the models as numbered scripts, `01_eda.py` to `17_error_analysis.py`; `first_version/` holds the team's first model script |
 | `results/` | the result tables, the record of the frozen settings, the test-week log |
 | `figures/` | every figure, made by code |
 | `docs/` | how to reproduce, the data rules, the build record, the project plan |
