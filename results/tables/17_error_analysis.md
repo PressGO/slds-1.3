@@ -108,7 +108,7 @@ In this table the threshold is set and scored on the same four days, so its gain
 | M1 lasso | top 2% of links per update (frozen rule) | 11,077 | 2,286 | 8,791 | 4,792 | 20.6% | 32.3% |
 | M1 lasso | one threshold, set on 10 and 11 Nov | 12,652 | 2,969 | 9,683 | 4,109 | 23.5% | 41.9% |
 
-On the two later days the forest's threshold gives 13,907 alerts against 11,077 for the list (+26%), 3,259 hits against 2,342 (+39%) and 10,648 false alarms against 8,735 (+22%). So out of sample the threshold still finds more onsets, with a slightly higher precision (23.4% against 21.1%), but it does NOT cut the number of false alarms. The two later days had more onsets (1.30% of the rows against 1.07%), and a threshold then sends more alerts: it does not fix the workload.
+On the two later days the forest's threshold gives 13,907 alerts against 11,077 for the list (+26%), 3,259 hits against 2,342 (+39%) and 10,648 false alarms against 8,735 (+22%). So out of sample the threshold still finds more onsets, with a slightly higher precision (23.4% against 21.1%), but it does NOT cut the number of false alarms. The two later days had more onsets (1.30% of the rows against 1.07%), and a threshold then sends more alerts: it does not fix the workload. (The two later days also have fewer rows, 544,337 against 634,129: our second collector was down from 12 Nov 10:12, see `DATA.md`, section 6.)
 
 **Our choice, and why.** We keep the list of fixed size (the top 2% of the scored links at each update), and we report the threshold as a comparison only.
 

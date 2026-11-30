@@ -280,7 +280,9 @@ lines += ["", f"On the two later days the forest's threshold gives {b_['alerts']
           f"{b_['FP']:,} false alarms against {a_['FP']:,} ({b_['FP'] / a_['FP'] - 1:+.0%}). So out of sample the threshold still "
           f"finds more onsets, with a slightly higher precision ({b_['precision']:.1%} against {a_['precision']:.1%}), but it does "
           f"NOT cut the number of false alarms. The two later days had more onsets ({rate2:.2%} of the rows against {rate1:.2%}), "
-          "and a threshold then sends more alerts: it does not fix the workload.", ""]
+          "and a threshold then sends more alerts: it does not fix the workload. (The two later days also have fewer rows, "
+          f"{int(second.sum()):,} against {int(first.sum()):,}: our second collector was down from 12 Nov 10:12, see `DATA.md`, "
+          "section 6.)", ""]
 lines += [
           "**Our choice, and why.** We keep the list of fixed size (the top 2% of the scored links at each update), and we report the "
           "threshold as a comparison only.", "",
