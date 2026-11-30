@@ -14,7 +14,7 @@ The folders follow the list in the course brief (section 6.2):
 | `data_raw/` or retrieval code | `analysis/lta_collector.py`, `analysis/get_context_data.py`; the archive check `analysis/verify_raw.py` (see "Data") |
 | `data_processed/`: analysis-ready data | not in the repository (see "Data"); documented in `DATA.md` and `docs/model_data/` |
 | `R/`: functions or reusable code | `analysis/data_settings.py`, `analysis/data_steps.py` (data); `modelling/settings.py`, `common.py`, `features.py`, `modeldata.py`, `lassofit.py`, `segments.py`, `plotstyle.py` (models) |
-| `analysis/`: ordered scripts or notebooks | `notebooks/part1` to `part4` (the walk-through, in order); the same steps as scripts: `analysis/build_data.py`, then `modelling/01_eda.py` to `16_classifiers_and_roc.py` |
+| `analysis/`: ordered scripts or notebooks | `notebooks/part1` to `part4` (the walk-through, in order); the same steps as scripts: `analysis/build_data.py`, then `modelling/01_eda.py` to `17_error_analysis.py` |
 | `figures/`: final figures made by code | `figures/report/` (the report's figures), `figures/notebooks/` (drawn by the four notebooks), `figures/pipeline/` (drawn by the scripts in `modelling/`); the four maps and diagrams of `notebooks/03_visuals.ipynb` are in `figures/notebooks/` too |
 | `report/` | the report is submitted separately and is not in this repository; its three figures are in `figures/report/` |
 | `slides/` | not written yet |
@@ -146,13 +146,18 @@ freeze record), unzip `test_week_build.zip` into `work/data_build/`, then run
 `OPEN_TEST_WEEK=yes python modelling/10_test.py`, followed by `11_diagnostics.py`, `12_figures.py` and
 `13_leakage_checks.py`. Without the test-week build, scripts 11 and 12 cover the validation week only.
 
+`17_error_analysis.py` (about a minute, any time after `07` and `10`) writes the error analysis: the confusion matrix
+of the test week at the frozen alert rule, worked out from the saved result file `results/tables/10_test.json`, and on
+the validation week what happened after each false alarm, the results by hour, and a threshold compared with our
+list of fixed size. It reads no test-week row and changes no frozen file.
+
 ## Parts 2 to 4: the files
 
 | Path | What it holds |
 |---|---|
 | `notebooks/part2_*.ipynb`, `part3_*.ipynb`, `part4_*.ipynb` | The three walk-through notebooks, saved with their outputs |
 | `notebooks/03_visuals.ipynb` | Maps and time-space diagrams of the raw speed bands, saved with its outputs |
-| `modelling/` | The pipeline as numbered scripts (`01_eda.py` to `16_classifiers_and_roc.py`) and its shared code (`settings.py`, `common.py`, `features.py`, `modeldata.py`, `lassofit.py`, `segments.py`, `plotstyle.py`). `modelling/README.md` lists what each script does and which days it reads |
+| `modelling/` | The pipeline as numbered scripts (`01_eda.py` to `17_error_analysis.py`) and its shared code (`settings.py`, `common.py`, `features.py`, `modeldata.py`, `lassofit.py`, `segments.py`, `plotstyle.py`). `modelling/README.md` lists what each script does and which days it reads |
 | `results/` | Small result files kept with the code: the freeze records, `TEST_OPENED.log`, and `tables/` (one Markdown and one JSON file per script) |
 | `figures/` | Every figure, made by code: `report/` (the report's three figures), `notebooks/` (drawn by the four notebooks), `pipeline/` (drawn by the scripts in `modelling/`) |
 | `work/` | Large files rebuilt by the scripts (engineered inputs, fitted models, saved scores). Not in the repository |

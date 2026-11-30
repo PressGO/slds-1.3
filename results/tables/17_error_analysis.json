@@ -1,0 +1,596 @@
+{
+  "operating_share": 0.02,
+  "test_week": {
+    "rows": 1636522,
+    "onsets": 20499,
+    "hours": 80,
+    "updates": 960,
+    "confusion": {
+      "B1": {
+        "TP": 2776,
+        "FP": 30398,
+        "FN": 17723,
+        "TN": 1585625,
+        "alerts": 33174,
+        "onsets": 20499,
+        "rows": 1636522,
+        "precision": 0.0836799903538916,
+        "recall": 0.13542124006049075,
+        "false_positive_rate": 0.018810375842423035,
+        "specificity": 0.9811896241575769,
+        "accuracy": 0.970595567917816,
+        "accuracy_never_alert": 0.9874740455673678,
+        "f1": 0.10344120880144579,
+        "false_alarms_per_hit": 10.95028818443804
+      },
+      "B2": {
+        "TP": 4797,
+        "FP": 28377,
+        "FN": 15702,
+        "TN": 1587646,
+        "alerts": 33174,
+        "onsets": 20499,
+        "rows": 1636522,
+        "precision": 0.14460119370591426,
+        "recall": 0.23401141519098492,
+        "false_positive_rate": 0.017559774829937445,
+        "specificity": 0.9824402251700626,
+        "accuracy": 0.9730654400001956,
+        "accuracy_never_alert": 0.9874740455673678,
+        "f1": 0.1787490917220949,
+        "false_alarms_per_hit": 5.915572232645403
+      },
+      "B2p": {
+        "TP": 5812,
+        "FP": 27362,
+        "FN": 14687,
+        "TN": 1588661,
+        "alerts": 33174,
+        "onsets": 20499,
+        "rows": 1636522,
+        "precision": 0.1751974437812745,
+        "recall": 0.2835260256597883,
+        "false_positive_rate": 0.0169316897098618,
+        "specificity": 0.9830683102901382,
+        "accuracy": 0.974305875509159,
+        "accuracy_never_alert": 0.9874740455673678,
+        "f1": 0.21657071525720567,
+        "false_alarms_per_hit": 4.707845836200963
+      },
+      "Lasso": {
+        "TP": 7382,
+        "FP": 25792,
+        "FN": 13117,
+        "TN": 1590231,
+        "alerts": 33174,
+        "onsets": 20499,
+        "rows": 1636522,
+        "precision": 0.2225236631096642,
+        "recall": 0.3601151275671984,
+        "false_positive_rate": 0.015960168883734947,
+        "specificity": 0.984039831116265,
+        "accuracy": 0.976224578710216,
+        "accuracy_never_alert": 0.9874740455673678,
+        "f1": 0.2750731280159484,
+        "false_alarms_per_hit": 3.4939040910322405
+      },
+      "RF": {
+        "TP": 7804,
+        "FP": 25370,
+        "FN": 12695,
+        "TN": 1590653,
+        "alerts": 33174,
+        "onsets": 20499,
+        "rows": 1636522,
+        "precision": 0.23524446855971545,
+        "recall": 0.38070149763403094,
+        "false_positive_rate": 0.01569903398652123,
+        "specificity": 0.9843009660134787,
+        "accuracy": 0.9767403065769968,
+        "accuracy_never_alert": 0.9874740455673678,
+        "f1": 0.29079798036256593,
+        "false_alarms_per_hit": 3.25089697590979
+      }
+    }
+  },
+  "validation_week": {
+    "rows": 1178466,
+    "onsets": 13883,
+    "updates": 756,
+    "confusion": {
+      "B1": {
+        "TP": 1902,
+        "FP": 22042,
+        "FN": 11981,
+        "TN": 1142541,
+        "alerts": 23944,
+        "onsets": 13883,
+        "rows": 1178466,
+        "precision": 0.07943534914801202,
+        "recall": 0.13700208888568755,
+        "false_positive_rate": 0.018926946383383582,
+        "specificity": 0.9810730536166165,
+        "accuracy": 0.9711294173951561,
+        "accuracy_never_alert": 0.9882194310230418,
+        "f1": 0.10056308985645174,
+        "false_alarms_per_hit": 11.588853838065194
+      },
+      "B2": {
+        "TP": 3295,
+        "FP": 20649,
+        "FN": 10588,
+        "TN": 1143934,
+        "alerts": 23944,
+        "onsets": 13883,
+        "rows": 1178466,
+        "precision": 0.1376127631139325,
+        "recall": 0.23734063242814954,
+        "false_positive_rate": 0.017730810083952796,
+        "specificity": 0.9822691899160472,
+        "accuracy": 0.9734935076616551,
+        "accuracy_never_alert": 0.9882194310230418,
+        "f1": 0.17421418563459962,
+        "false_alarms_per_hit": 6.266767830045524
+      },
+      "Lasso": {
+        "TP": 5266,
+        "FP": 18678,
+        "FN": 8617,
+        "TN": 1145905,
+        "alerts": 23944,
+        "onsets": 13883,
+        "rows": 1178466,
+        "precision": 0.21992983628466423,
+        "recall": 0.37931282863934307,
+        "false_positive_rate": 0.016038358794521302,
+        "specificity": 0.9839616412054787,
+        "accuracy": 0.9768385341622075,
+        "accuracy_never_alert": 0.9882194310230418,
+        "f1": 0.2784254632934148,
+        "false_alarms_per_hit": 3.546904671477402
+      },
+      "RF": {
+        "TP": 5397,
+        "FP": 18547,
+        "FN": 8486,
+        "TN": 1146036,
+        "alerts": 23944,
+        "onsets": 13883,
+        "rows": 1178466,
+        "precision": 0.22540093551620446,
+        "recall": 0.3887488295037096,
+        "false_positive_rate": 0.015925872179140516,
+        "specificity": 0.9840741278208595,
+        "accuracy": 0.9770608570803061,
+        "accuracy_never_alert": 0.9882194310230418,
+        "f1": 0.2853517328892061,
+        "false_alarms_per_hit": 3.436538817861775
+      }
+    }
+  },
+  "false_alarms_validation": {
+    "RF": {
+      "false_alarms": 18547,
+      "classes": {
+        "unusually slow 5 to 15 min after the target time": 1728,
+        "unusually slow 5 or 10 min before the target time, over by then": 2229,
+        "one low reading at the target time or 5 min before (a dip)": 784,
+        "1 to 1.5 bands below normal at the target time": 4011,
+        "not slower than normal at the target time": 9795
+      },
+      "neighbour_within_500m_unusual_at_target": 5016,
+      "near_miss_in_time_or_space": 6936,
+      "nothing_nearby_in_time_or_space": 11611,
+      "any_slowing_at_all": 8752
+    },
+    "Lasso": {
+      "false_alarms": 18678,
+      "classes": {
+        "unusually slow 5 to 15 min after the target time": 1629,
+        "unusually slow 5 or 10 min before the target time, over by then": 1865,
+        "one low reading at the target time or 5 min before (a dip)": 767,
+        "1 to 1.5 bands below normal at the target time": 3598,
+        "not slower than normal at the target time": 10819
+      },
+      "neighbour_within_500m_unusual_at_target": 5384,
+      "near_miss_in_time_or_space": 6930,
+      "nothing_nearby_in_time_or_space": 11748,
+      "any_slowing_at_all": 7859
+    }
+  },
+  "by_hour_validation": {
+    "6": {
+      "updates": 48,
+      "rows": 82983,
+      "onsets": 41,
+      "RF": {
+        "alerts": 1687,
+        "TP": 21,
+        "FP": 1666,
+        "precision": 0.012448132780082987,
+        "recall": 0.5121951219512195
+      },
+      "Lasso": {
+        "alerts": 1687,
+        "TP": 17,
+        "FP": 1670,
+        "precision": 0.01007705986959099,
+        "recall": 0.4146341463414634
+      }
+    },
+    "7": {
+      "updates": 48,
+      "rows": 72358,
+      "onsets": 764,
+      "RF": {
+        "alerts": 1471,
+        "TP": 354,
+        "FP": 1117,
+        "precision": 0.2406526172671652,
+        "recall": 0.46335078534031415
+      },
+      "Lasso": {
+        "alerts": 1471,
+        "TP": 336,
+        "FP": 1135,
+        "precision": 0.2284160435078178,
+        "recall": 0.4397905759162304
+      }
+    },
+    "8": {
+      "updates": 44,
+      "rows": 64530,
+      "onsets": 1161,
+      "RF": {
+        "alerts": 1314,
+        "TP": 494,
+        "FP": 820,
+        "precision": 0.3759512937595129,
+        "recall": 0.425495262704565
+      },
+      "Lasso": {
+        "alerts": 1314,
+        "TP": 497,
+        "FP": 817,
+        "precision": 0.378234398782344,
+        "recall": 0.4280792420327304
+      }
+    },
+    "9": {
+      "updates": 48,
+      "rows": 57715,
+      "onsets": 883,
+      "RF": {
+        "alerts": 1178,
+        "TP": 506,
+        "FP": 672,
+        "precision": 0.4295415959252971,
+        "recall": 0.5730464326160816
+      },
+      "Lasso": {
+        "alerts": 1178,
+        "TP": 497,
+        "FP": 681,
+        "precision": 0.4219015280135823,
+        "recall": 0.5628539071347678
+      }
+    },
+    "10": {
+      "updates": 45,
+      "rows": 64421,
+      "onsets": 438,
+      "RF": {
+        "alerts": 1307,
+        "TP": 305,
+        "FP": 1002,
+        "precision": 0.23335883703136956,
+        "recall": 0.6963470319634704
+      },
+      "Lasso": {
+        "alerts": 1307,
+        "TP": 287,
+        "FP": 1020,
+        "precision": 0.2195868400918133,
+        "recall": 0.6552511415525114
+      }
+    },
+    "11": {
+      "updates": 48,
+      "rows": 84381,
+      "onsets": 306,
+      "RF": {
+        "alerts": 1710,
+        "TP": 218,
+        "FP": 1492,
+        "precision": 0.12748538011695906,
+        "recall": 0.7124183006535948
+      },
+      "Lasso": {
+        "alerts": 1710,
+        "TP": 197,
+        "FP": 1513,
+        "precision": 0.1152046783625731,
+        "recall": 0.6437908496732027
+      }
+    },
+    "12": {
+      "updates": 48,
+      "rows": 82498,
+      "onsets": 402,
+      "RF": {
+        "alerts": 1675,
+        "TP": 165,
+        "FP": 1510,
+        "precision": 0.09850746268656717,
+        "recall": 0.41044776119402987
+      },
+      "Lasso": {
+        "alerts": 1675,
+        "TP": 153,
+        "FP": 1522,
+        "precision": 0.09134328358208955,
+        "recall": 0.3805970149253731
+      }
+    },
+    "13": {
+      "updates": 48,
+      "rows": 77270,
+      "onsets": 729,
+      "RF": {
+        "alerts": 1571,
+        "TP": 323,
+        "FP": 1248,
+        "precision": 0.20560152768936982,
+        "recall": 0.4430727023319616
+      },
+      "Lasso": {
+        "alerts": 1571,
+        "TP": 306,
+        "FP": 1265,
+        "precision": 0.19478039465308722,
+        "recall": 0.41975308641975306
+      }
+    },
+    "14": {
+      "updates": 46,
+      "rows": 68092,
+      "onsets": 793,
+      "RF": {
+        "alerts": 1385,
+        "TP": 355,
+        "FP": 1030,
+        "precision": 0.2563176895306859,
+        "recall": 0.44766708701134933
+      },
+      "Lasso": {
+        "alerts": 1385,
+        "TP": 369,
+        "FP": 1016,
+        "precision": 0.2664259927797834,
+        "recall": 0.46532156368221944
+      }
+    },
+    "15": {
+      "updates": 47,
+      "rows": 76960,
+      "onsets": 742,
+      "RF": {
+        "alerts": 1562,
+        "TP": 246,
+        "FP": 1316,
+        "precision": 0.15749039692701663,
+        "recall": 0.33153638814016173
+      },
+      "Lasso": {
+        "alerts": 1562,
+        "TP": 232,
+        "FP": 1330,
+        "precision": 0.14852752880921896,
+        "recall": 0.31266846361185985
+      }
+    },
+    "16": {
+      "updates": 48,
+      "rows": 75877,
+      "onsets": 1373,
+      "RF": {
+        "alerts": 1539,
+        "TP": 394,
+        "FP": 1145,
+        "precision": 0.25601039636127354,
+        "recall": 0.2869628550619082
+      },
+      "Lasso": {
+        "alerts": 1539,
+        "TP": 393,
+        "FP": 1146,
+        "precision": 0.2553606237816764,
+        "recall": 0.28623452294246177
+      }
+    },
+    "17": {
+      "updates": 48,
+      "rows": 74995,
+      "onsets": 2103,
+      "RF": {
+        "alerts": 1519,
+        "TP": 649,
+        "FP": 870,
+        "precision": 0.4272547728768927,
+        "recall": 0.30860675225867806
+      },
+      "Lasso": {
+        "alerts": 1519,
+        "TP": 643,
+        "FP": 876,
+        "precision": 0.42330480579328505,
+        "recall": 0.30575368521160246
+      }
+    },
+    "18": {
+      "updates": 48,
+      "rows": 75285,
+      "onsets": 2051,
+      "RF": {
+        "alerts": 1530,
+        "TP": 695,
+        "FP": 835,
+        "precision": 0.4542483660130719,
+        "recall": 0.3388590931253047
+      },
+      "Lasso": {
+        "alerts": 1530,
+        "TP": 681,
+        "FP": 849,
+        "precision": 0.44509803921568625,
+        "recall": 0.3320331545587518
+      }
+    },
+    "19": {
+      "updates": 47,
+      "rows": 64991,
+      "onsets": 1205,
+      "RF": {
+        "alerts": 1325,
+        "TP": 440,
+        "FP": 885,
+        "precision": 0.3320754716981132,
+        "recall": 0.3651452282157676
+      },
+      "Lasso": {
+        "alerts": 1325,
+        "TP": 435,
+        "FP": 890,
+        "precision": 0.3283018867924528,
+        "recall": 0.36099585062240663
+      }
+    },
+    "20": {
+      "updates": 47,
+      "rows": 78002,
+      "onsets": 484,
+      "RF": {
+        "alerts": 1583,
+        "TP": 103,
+        "FP": 1480,
+        "precision": 0.06506632975363234,
+        "recall": 0.2128099173553719
+      },
+      "Lasso": {
+        "alerts": 1583,
+        "TP": 105,
+        "FP": 1478,
+        "precision": 0.06632975363234365,
+        "recall": 0.21694214876033058
+      }
+    },
+    "21": {
+      "updates": 48,
+      "rows": 78108,
+      "onsets": 408,
+      "RF": {
+        "alerts": 1588,
+        "TP": 129,
+        "FP": 1459,
+        "precision": 0.08123425692695214,
+        "recall": 0.3161764705882353
+      },
+      "Lasso": {
+        "alerts": 1588,
+        "TP": 118,
+        "FP": 1470,
+        "precision": 0.0743073047858942,
+        "recall": 0.28921568627450983
+      }
+    }
+  },
+  "per_update_validation": {
+    "updates": 756,
+    "mean_scored_links": 1558.8174603174602,
+    "mean_alerts": 31.67195767195767,
+    "mean_onsets": 18.363756613756614,
+    "median_onsets": 11.0,
+    "updates_with_no_onset": 105,
+    "updates_with_fewer_onsets_than_alerts": 578,
+    "updates_with_no_hit": 149,
+    "best_possible_precision": 0.45560474440360843,
+    "best_possible_recall": 0.7857811712165959,
+    "onsets_quantiles": {
+      "0.1": 0.0,
+      "0.25": 3.0,
+      "0.5": 11.0,
+      "0.75": 29.0,
+      "0.9": 48.0
+    }
+  },
+  "one_threshold_validation": {
+    "RF": {
+      "TP": 6983,
+      "FP": 16961,
+      "FN": 6900,
+      "TN": 1147622,
+      "alerts": 23944,
+      "onsets": 13883,
+      "rows": 1178466,
+      "precision": 0.2916388239224858,
+      "recall": 0.5029892674493985,
+      "false_positive_rate": 0.014564011324225065,
+      "specificity": 0.985435988675775,
+      "accuracy": 0.9797524917986603,
+      "accuracy_never_alert": 0.9882194310230418,
+      "f1": 0.3692071800565733,
+      "false_alarms_per_hit": 2.428898754117142,
+      "alerts_per_update": {
+        "min": 0,
+        "median": 17.0,
+        "p90": 78.5,
+        "max": 408,
+        "updates_without_alert": 80
+      }
+    },
+    "Lasso": {
+      "TP": 6660,
+      "FP": 17284,
+      "FN": 7223,
+      "TN": 1147299,
+      "alerts": 23944,
+      "onsets": 13883,
+      "rows": 1178466,
+      "precision": 0.278149014366856,
+      "recall": 0.47972340272275443,
+      "false_positive_rate": 0.014841363818637229,
+      "specificity": 0.9851586361813628,
+      "accuracy": 0.9792043215502186,
+      "accuracy_never_alert": 0.9882194310230418,
+      "f1": 0.3521294313585534,
+      "false_alarms_per_hit": 2.595195195195195,
+      "alerts_per_update": {
+        "min": 0,
+        "median": 13.0,
+        "p90": 86.0,
+        "max": 459,
+        "updates_without_alert": 121
+      }
+    },
+    "RF_gain_in_hits": 0.2938669631276636,
+    "RF_cut_in_false_alarms": 0.08551248180298698
+  },
+  "both_lists_validation": {
+    "on both lists": {
+      "alerts": 15577,
+      "hits": 4480,
+      "precision": 0.2876035180073185
+    },
+    "forest only": {
+      "alerts": 8367,
+      "hits": 917,
+      "precision": 0.1095972272021035
+    },
+    "lasso only": {
+      "alerts": 8367,
+      "hits": 786,
+      "precision": 0.09394048045894586
+    },
+    "onsets_on_either_list": 0.4453648346899085
+  }
+}
