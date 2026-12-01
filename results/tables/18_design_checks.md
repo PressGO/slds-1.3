@@ -26,7 +26,7 @@ No tree at all votes "onset" for 78.9% of the rows and for 8.3% of the onsets: a
 | average above one half | 33,440 | 44.2 | 0 to 558 | 55 | 7,938 | 25,502 | 23.7% | 57.2% |
 | our rule: top 2% of links per update | 23,944 | 31.7 | 1 to 39 | 0 | 5,397 | 18,547 | 22.5% | 38.9% |
 
-The forest was fitted on every onset and 10% of the other rows, so one half on its own scale is a corrected probability of 0.091. A majority vote therefore alerts at about the cut that fits a user for whom a miss costs 10 false alarms (`16_classifiers_and_roc.md`, section 4). That cut comes from how much we thinned the other class, not from a decision: with 20% of the other rows kept, the same vote would alert on fewer links.
+The forest was fitted on every onset and 10% of the other rows, so one half on its own scale is a corrected probability of 0.091. A majority vote therefore alerts at about the cut that fits a user for whom a miss costs 10 false alarms (`16_classifiers_and_roc.md`, section 4). That cut comes from how much we thinned the other class, not from a decision. With more of the other rows kept, the leaves hold more non-onsets, so we expect the same vote to alert on fewer links (not measured).
 
 ## 2. How many trees (the frozen forest)
 
@@ -66,7 +66,7 @@ Every onset of the fit rows is kept (46,422). The samples are nested. Fitting ti
 | 20% | 954,264 | 7 | 5,834 | 0.3546 | 0.3413 | 5,416 | 22.6% / 39.0% |
 | 40% | 1,862,273 | 16 | 7,879 | 0.3568 | 0.3452 | 5,460 | 22.8% / 39.3% |
 
-Trees are grown one by one, so the time grows with their number: 400 trees on 10% of the other rows take about 8 min, and 150 trees on 20% take 7 min. For about the same time, fewer trees on more rows score higher: 0.3546 against 0.3482 for the frozen forest (section 2).
+Trees are grown one by one, so the time grows with their number: 400 trees on 10% of the other rows take about 8 min, and 150 trees on 20% take 7 min. For about the same time, fewer trees on more rows score higher: 0.3546 against 0.3482 for the frozen forest (section 2). On the list the difference hardly shows: from 10% to 40% of the other rows, the hits at the top 2% go from 5,399 to 5,460 and the precision from 22.5% to 22.8%.
 
 ## 5. The two models together (validation week, training roads; saved scores)
 
@@ -94,6 +94,8 @@ A link that both models name is right more often, but only because that list is 
 | mean of the two corrected probabilities | 0.3513 | 5,494 | 22.9% | 39.6% |
 | mean of the two log-odds | 0.3506 | 5,501 | 23.0% | 39.6% |
 
+The mean of the two probabilities gains +0.0031 of PR-AUC over the forest alone and +97 hits at the top 2%. The gain is small, and the maps were fitted on this same week, so it is an indication and not a tested result. Like boosting, a combined score is outside our proposal: a check, and nothing is chosen from it.
+
 ## 6. Boosted trees as a benchmark (not in our proposal)
 
 scikit-learn's histogram gradient boosting with its default tree size (31 leaves) and learning rate (0.1), the same 96 inputs, all fit rows. Mean PR-AUC of the two forward windows inside the training days, by the smallest leaf and the number of rounds (the forest scores 0.3712 on the same windows, `06_random_forest.md`):
@@ -104,7 +106,7 @@ scikit-learn's histogram gradient boosting with its default tree size (31 leaves
 | 200 | 0.3258 | 0.3305 | 0.3375 | 0.3370 | 0.3357 | 0.3321 |
 | 2,000 | 0.3354 | 0.3521 | 0.3656 | **0.3690** | 0.3679 | 0.3570 |
 
-The first rule (default leaf, 100 to 800 rounds) had its best at its edge: 100 rounds, 0.2820. More rounds made it worse, the sign of leaves that are too small for an event of 1%. The grid was therefore extended once, on these windows only. Chosen: at least 2,000 rows per leaf, 200 rounds. Validation week:
+The first rule (default leaf, 100 to 800 rounds) had its best at its edge: 100 rounds, 0.2820. More rounds made it worse, the sign of leaves that are too small for an event of 1%. The grid was therefore extended once, on these windows only. Chosen: at least 2,000 rows per leaf, 200 rounds. This is again at the edge of the grid (the largest leaf), so a larger leaf might score higher; the grid was not widened a second time. Validation week:
 
 | model | fit rows | PR-AUC, training roads | PR-AUC, AYE + CTE | hits at the top 2% | precision / recall at the top 2% |
 |---|---|---|---|---|---|
@@ -115,7 +117,7 @@ The first rule (default leaf, 100 to 800 rounds) had its best at its edge: 100 r
 | random forest (frozen; 10% sample, 400 trees) | 500,598 | 0.3482 | 0.3352 | 5,397 | 22.5% / 38.9% |
 | lasso (frozen; all fit rows) | 4,586,551 | 0.3220 | 0.3004 | 5,266 | 22.0% / 37.9% |
 
-A benchmark outside our plan: tuned only on the leaf size and the number of rounds, and not taken to the test week. (The lasso's 0.3004 on AYE + CTE is from `07_validation.md`.)
+With the chosen setting, boosting is about as good as the forest: a little below it when fitted on all rows (0.3422 against 0.3482), and a little above it on the forest's own sample (0.3582). A benchmark outside our plan: tuned only on the leaf size and the number of rounds, and not taken to the test week. (The lasso's 0.3004 on AYE + CTE is from `07_validation.md`.)
 
 ## 7. How many alerts are new (validation week, the forest's list at four sizes)
 

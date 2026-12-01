@@ -23,7 +23,8 @@ ADDED ON 1 DEC, AFTER THE RESULTS OF (a) TO (d) HAD BEEN SEEN (each rule was wri
     9.4.6). The out-of-bag error of the frozen forest on its own fit rows, by number of trees: a row is predicted
     only by the trees whose bootstrap sample left it out, and the error is the share of rows for which the majority
     vote of those trees is wrong. Each tree's bootstrap sample is drawn again from the tree's seed and checked
-    against the tree itself.
+    against the tree itself (this uses an internal function of scikit-learn, so it needs the version of
+    requirements.lock.txt).
 (f) THE TWO MODELS TOGETHER (validation week, saved scores). The links on both top-2% lists, and on either list, each
     against the forest's own list with as many links at every update; and one combined score: the mean of the two
     corrected probabilities, and the mean of their log-odds.
@@ -202,7 +203,8 @@ sec[1] += md_table([[name, f"{r['alerts']:,}", f"{r['per_update']['mean']:.1f}",
 sec[1] += ["", f"The forest was fitted on every onset and 10% of the other rows, so one half on its own scale is a corrected "
            f"probability of {res_a['raw_half_as_corrected_probability']:.3f}. A majority vote therefore alerts at about the cut that fits a "
            "user for whom a miss costs 10 false alarms (`16_classifiers_and_roc.md`, section 4). That cut comes from how much "
-           "we thinned the other class, not from a decision: with 20% of the other rows kept, the same vote would alert on fewer links.", ""]
+           "we thinned the other class, not from a decision. With more of the other rows kept, the leaves hold more non-onsets, "
+           "so we expect the same vote to alert on fewer links (not measured).", ""]
 
 # ------------------------------------------------------------------------------------------------ (d) the ROC point
 s_m = avg[main]
@@ -239,7 +241,7 @@ assert (c_la["TP"], c_la["FP"]) == (5266, 18678), c_la                       # 1
 both, either = a_avg & a_la, a_avg | a_la
 p_rf, p_la = corrected(s_m, "RF"), corrected(s_la, "Lasso")
 combos = {"mean of the two corrected probabilities": (p_rf + p_la) / 2,
-          "mean of the two log-odds": np.log(p_rf / (1 - p_rf)) + np.log(p_la / (1 - p_la))}
+          "mean of the two log-odds": (np.log(p_rf / (1 - p_rf)) + np.log(p_la / (1 - p_la))) / 2}
 tog = {"lists": {"forest": c_avg, "lasso": c_la,
                  "both": cm(both, y_m), "forest_alone_same_size_as_both": cm(same_size_list(t_m, s_m, both), y_m),
                  "lasso_alone_same_size_as_both": cm(same_size_list(t_m, s_la, both), y_m),
@@ -261,7 +263,11 @@ sec[5] += ["", "A link that both models name is right more often, but only becau
            "size does as well. Agreement marks the top of the forest's list; it adds nothing to it.", "",
            "**One score from both models.** The corrected probabilities come from maps fitted on this same week.", ""]
 sec[5] += md_table([[name, f4(r["pr_auc"]), f"{r['top_share_list']['TP']:,}", f"{r['top_share_list']['precision']:.1%}", f"{r['top_share_list']['recall']:.1%}"]
-                    for name, r in tog["one_score"].items()], ["score", "PR-AUC", "hits at the top 2%", "precision", "recall"]) + [""]
+                    for name, r in tog["one_score"].items()], ["score", "PR-AUC", "hits at the top 2%", "precision", "recall"])
+mean_p = tog["one_score"]["mean of the two corrected probabilities"]
+sec[5] += ["", f"The mean of the two probabilities gains {mean_p['pr_auc'] - curve[n_trees]:+.4f} of PR-AUC over the forest alone and "
+           f"{mean_p['top_share_list']['TP'] - c_avg['TP']:+,} hits at the top 2%. The gain is small, and the maps were fitted on this same week, "
+           "so it is an indication and not a tested result. Like boosting, a combined score is outside our proposal: a check, and nothing is chosen from it.", ""]
 
 # ------------------------------------------------------------------------------------------------ (h) how many alerts are new
 link_m = val["LinkID"].to_numpy()[main]
@@ -348,7 +354,10 @@ sec[4] += md_table(rows_c, ["other rows kept", "fit rows", "minutes to fit", "le
                             "hits at the top 2%", "precision / recall at the top 2%"])
 sec[4] += ["", f"Trees are grown one by one, so the time grows with their number: 400 trees on 10% of the other rows take about "
            f"{t10 * n_trees / S.RF_TREES_TUNE / 60:.0f} min, and 150 trees on 20% take {t20 / 60:.0f} min. For about the same time, fewer trees on more "
-           f"rows score higher: {f4(thin['0.20']['pr_auc'])} against {f4(curve[n_trees])} for the frozen forest (section 2).", ""]
+           f"rows score higher: {f4(thin['0.20']['pr_auc'])} against {f4(curve[n_trees])} for the frozen forest (section 2). "
+           f"On the list the difference hardly shows: from 10% to 40% of the other rows, the hits at the top 2% go from "
+           f"{thin['0.10']['top_share_list']['TP']:,} to {thin['0.40']['top_share_list']['TP']:,} and the precision from "
+           f"{thin['0.10']['top_share_list']['precision']:.1%} to {thin['0.40']['top_share_list']['precision']:.1%}.", ""]
 
 # ------------------------------------------------------------------------------------------------ (e) the out-of-bag error by trees
 idx10 = neg_subsample(y, S.RF_NEG_KEEP, S.SEED)
@@ -414,7 +423,9 @@ sec[6] += md_table([[f"{leaf:,}" + (" (default)" if leaf == 20 else "")] + [("**
                     for leaf in LEAVES], ["rows per leaf, at least"] + [f"{i} rounds" for i in ROUNDS])
 sec[6] += ["", f"The first rule (default leaf, 100 to 800 rounds) had its best at its edge: {FIRST[1]} rounds, {f4(grid[FIRST])}. More rounds made it worse, "
            "the sign of leaves that are too small for an event of 1%. The grid was therefore extended once, on these windows only. "
-           f"Chosen: at least {best[0]:,} rows per leaf, {best[1]} rounds. Validation week:", ""]
+           f"Chosen: at least {best[0]:,} rows per leaf, {best[1]} rounds."
+           + (" This is again at the edge of the grid (the largest leaf), so a larger leaf might score higher; the grid was not widened a second time."
+              if best[0] == LEAVES[-1] else "") + " Validation week:", ""]
 sec[6] += md_table([[name, f"{r['fit_rows']:,}", f4(r["pr_auc"]), r["held"], f"{r['top_share_list']['TP']:,}",
                      f"{r['top_share_list']['precision']:.1%} / {r['top_share_list']['recall']:.1%}"] for name, r in (
     (f"boosted trees, chosen setting, all fit rows", dict(f_best["all_fit_rows"], held=f4(f_best["all_fit_rows"]["pr_auc_heldout"]))),
@@ -424,8 +435,11 @@ sec[6] += md_table([[name, f"{r['fit_rows']:,}", f4(r["pr_auc"]), r["held"], f"{
     ("random forest (frozen; 10% sample, 400 trees)", {"fit_rows": n_fit, "pr_auc": curve[n_trees], "held": f4(res_a["pr_auc_heldout"]["average"]), "top_share_list": c_avg}),
     ("lasso (frozen; all fit rows)", {"fit_rows": len(y), "pr_auc": ap(y_m, s_la), "held": "0.3004", "top_share_list": c_la}))],
     ["model", "fit rows", "PR-AUC, training roads", "PR-AUC, AYE + CTE", "hits at the top 2%", "precision / recall at the top 2%"])
-sec[6] += ["", "A benchmark outside our plan: tuned only on the leaf size and the number of rounds, and not taken to the test week. "
-           "(The lasso's 0.3004 on AYE + CTE is from `07_validation.md`.)", ""]
+side = lambda v: "a little above it" if v > curve[n_trees] else "a little below it"
+sec[6] += ["", f"With the chosen setting, boosting is about as good as the forest: {side(f_best['all_fit_rows']['pr_auc'])} when fitted on all rows "
+           f"({f4(f_best['all_fit_rows']['pr_auc'])} against {f4(curve[n_trees])}), and {side(f_best['the_forests_10pct_sample']['pr_auc'])} on the forest's own sample "
+           f"({f4(f_best['the_forests_10pct_sample']['pr_auc'])}). A benchmark outside our plan: tuned only on the leaf size and the number of rounds, "
+           "and not taken to the test week. (The lasso's 0.3004 on AYE + CTE is from `07_validation.md`.)", ""]
 
 head = ["# Why this way, and would the other way be better? Checks of our design choices (1 Dec)", "",
         "Rules fixed in the script header before each part was run. Train and validation days only; the test week is not read. "
