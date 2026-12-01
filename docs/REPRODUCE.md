@@ -14,7 +14,7 @@ The folders follow the list in the course brief (section 6.2):
 | `data_raw/` or retrieval code | `analysis/lta_collector.py`, `analysis/get_context_data.py`; the archive check `analysis/verify_raw.py` (see "Data") |
 | `data_processed/`: analysis-ready data | not in the repository (see "Data"); documented in `DATA.md` and `docs/model_data/` |
 | `R/`: functions or reusable code | `analysis/data_settings.py`, `analysis/data_steps.py` (data); `modelling/settings.py`, `common.py`, `features.py`, `modeldata.py`, `lassofit.py`, `segments.py`, `plotstyle.py` (models) |
-| `analysis/`: ordered scripts or notebooks | `notebooks/part1` to `part4` (the walk-through, in order); the same steps as scripts: `analysis/build_data.py`, then `modelling/01_eda.py` to `17_error_analysis.py` |
+| `analysis/`: ordered scripts or notebooks | `notebooks/part1` to `part4` (the walk-through, in order); the same steps as scripts: `analysis/build_data.py`, then `modelling/01_eda.py` to `18_design_checks.py` |
 | `figures/`: final figures made by code | `figures/report/` (the report's figures), `figures/notebooks/` (drawn by the four notebooks), `figures/pipeline/` (drawn by the scripts in `modelling/`); the four maps and diagrams of `notebooks/03_visuals.ipynb` are in `figures/notebooks/` too |
 | `report/` | the report is submitted separately and is not in this repository; its three figures are in `figures/report/` |
 | `slides/` | not written yet |
@@ -151,13 +151,20 @@ of the test week at the frozen alert rule, worked out from the saved result file
 the validation week what happened after each false alarm, the results by hour, and a threshold compared with our
 list of fixed size. It reads no test-week row and changes no frozen file.
 
+`18_design_checks.py` (about 55 minutes, any time after `07`; 2 minutes when `results/tables/18_design_cache.json` is there) asks of
+our choices whether the other way would have been better, on the training and validation days: a majority vote of the
+forest's trees against the average of their probabilities, the number of trees (out-of-bag error and validation score),
+how much of the other class is kept for the fit, the usual threshold from the ROC curve, the two models together, boosted
+trees as one benchmark outside the proposal, and how many links on the list are new at each update. Nothing is chosen
+from it, and it changes no frozen file.
+
 ## Parts 2 to 4: the files
 
 | Path | What it holds |
 |---|---|
 | `notebooks/part2_*.ipynb`, `part3_*.ipynb`, `part4_*.ipynb` | The three walk-through notebooks, saved with their outputs |
 | `notebooks/03_visuals.ipynb` | Maps and time-space diagrams of the raw speed bands, saved with its outputs |
-| `modelling/` | The pipeline as numbered scripts (`01_eda.py` to `17_error_analysis.py`) and its shared code (`settings.py`, `common.py`, `features.py`, `modeldata.py`, `lassofit.py`, `segments.py`, `plotstyle.py`). `modelling/README.md` lists what each script does and which days it reads |
+| `modelling/` | The pipeline as numbered scripts (`01_eda.py` to `18_design_checks.py`) and its shared code (`settings.py`, `common.py`, `features.py`, `modeldata.py`, `lassofit.py`, `segments.py`, `plotstyle.py`). `modelling/README.md` lists what each script does and which days it reads |
 | `results/` | Small result files kept with the code: the freeze records, `TEST_OPENED.log`, and `tables/` (one Markdown and one JSON file per script) |
 | `figures/` | Every figure, made by code: `report/` (the report's three figures), `notebooks/` (drawn by the four notebooks), `pipeline/` (drawn by the scripts in `modelling/`) |
 | `work/` | Large files rebuilt by the scripts (engineered inputs, fitted models, saved scores). Not in the repository |
