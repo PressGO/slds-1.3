@@ -261,6 +261,289 @@
       "precision_repeated": 0.23181177491054972
     }
   },
+  "threshold_from_costs": {
+    "rows": 1178466,
+    "onsets": 13883,
+    "rows_between_the_cuts": [
+      {
+        "above": 0.0,
+        "up_to": 0.0196078431372549,
+        "rows": 1055950,
+        "onsets": 2420,
+        "mean_probability": 0.002257049271478605,
+        "onset_rate": 0.0022917751787489937
+      },
+      {
+        "above": 0.0196078431372549,
+        "up_to": 0.047619047619047616,
+        "rows": 60213,
+        "onsets": 1789,
+        "mean_probability": 0.03065062428109283,
+        "onset_rate": 0.029711191935296366
+      },
+      {
+        "above": 0.047619047619047616,
+        "up_to": 0.09090909090909091,
+        "rows": 28526,
+        "onsets": 1719,
+        "mean_probability": 0.06533036927252597,
+        "onset_rate": 0.06026081469536563
+      },
+      {
+        "above": 0.09090909090909091,
+        "up_to": 0.16666666666666666,
+        "rows": 16171,
+        "onsets": 1944,
+        "mean_probability": 0.1216732826641478,
+        "onset_rate": 0.12021520004947128
+      },
+      {
+        "above": 0.16666666666666666,
+        "up_to": 0.5,
+        "rows": 15103,
+        "onsets": 4266,
+        "mean_probability": 0.2732605494944147,
+        "onset_rate": 0.28246043832351186
+      },
+      {
+        "above": 0.5,
+        "up_to": 1.0,
+        "rows": 2503,
+        "onsets": 1745,
+        "mean_probability": 0.6454524376751659,
+        "onset_rate": 0.6971634039153016
+      }
+    ],
+    "cuts": {
+      "1": {
+        "alerts": 2503,
+        "TP": 1745,
+        "FP": 758,
+        "FN": 12138,
+        "precision": 0.6971634039153016,
+        "recall": 0.12569329395663761,
+        "course_cut": 0.5,
+        "per_update": {
+          "mean": 3.310846560846561,
+          "min": 0,
+          "median": 1.0,
+          "p90": 11.0,
+          "max": 30,
+          "updates_without_alert": 360,
+          "updates": 756
+        },
+        "cost_per_1000": 10.943039510685926,
+        "cheapest_cut_of_the_week": 0.4889154060694718,
+        "cheapest_cost_per_1000": 10.9294625385883,
+        "cost_of_the_list_per_1000": 22.939142919693907,
+        "cost_of_never_alerting_per_1000": 11.78056897695818,
+        "later_days": {
+          "cut_with_the_lowest_cost_on_10_and_11_nov": 0.49175638871533084,
+          "cost_per_1000_tuned_cut": 12.347130545966928,
+          "cost_per_1000_course_cut": 12.326922476333595,
+          "cost_per_1000_best_cut_in_hindsight": 12.280995045348744,
+          "cost_per_1000_list": 24.747536911876285
+        },
+        "later_days_map_fitted_to_full_convergence": {
+          "cut_with_the_lowest_cost_on_10_and_11_nov": 0.49507385812221166,
+          "cost_per_1000_tuned_cut": 12.347130545966928,
+          "cost_per_1000_course_cut": 12.330596670812382
+        },
+        "later_days_first_version_daywise_maps": {
+          "cut_with_the_lowest_cost_on_10_and_11_nov": 0.41887622427542076,
+          "cost_per_1000_tuned_cut": 12.490424130639658,
+          "cost_per_1000_course_cut": 12.33427086529117
+        }
+      },
+      "5": {
+        "alerts": 17606,
+        "TP": 6011,
+        "FP": 11595,
+        "FN": 7872,
+        "precision": 0.3414176985118709,
+        "recall": 0.43297558164661815,
+        "course_cut": 0.16666666666666666,
+        "per_update": {
+          "mean": 23.288359788359788,
+          "min": 0,
+          "median": 12.5,
+          "p90": 59.0,
+          "max": 314,
+          "updates_without_alert": 112,
+          "updates": 756
+        },
+        "cost_per_1000": 43.23841332715581,
+        "cheapest_cut_of_the_week": 0.15951453883574004,
+        "cheapest_cost_per_1000": 43.21719930825328,
+        "cost_of_the_list_per_1000": 51.74268922480581,
+        "cost_of_never_alerting_per_1000": 58.9028448847909,
+        "later_days": {
+          "cut_with_the_lowest_cost_on_10_and_11_nov": 0.16439224463953375,
+          "cost_per_1000_tuned_cut": 52.54098104666778,
+          "cost_per_1000_course_cut": 52.43626650402233,
+          "cost_per_1000_best_cut_in_hindsight": 52.302158405546564,
+          "cost_per_1000_list": 59.54950701495581
+        },
+        "later_days_map_fitted_to_full_convergence": {
+          "cut_with_the_lowest_cost_on_10_and_11_nov": 0.16602255895054122,
+          "cost_per_1000_tuned_cut": 52.54098104666778,
+          "cost_per_1000_course_cut": 52.53730685218899
+        },
+        "later_days_first_version_daywise_maps": {
+          "cut_with_the_lowest_cost_on_10_and_11_nov": 0.14152924309814616,
+          "cost_per_1000_tuned_cut": 53.323584470649614,
+          "cost_per_1000_course_cut": 52.741224645761726
+        }
+      },
+      "10": {
+        "alerts": 33777,
+        "TP": 7955,
+        "FP": 25822,
+        "FN": 5928,
+        "precision": 0.23551529147052727,
+        "recall": 0.5730029532521789,
+        "course_cut": 0.09090909090909091,
+        "per_update": {
+          "mean": 44.67857142857143,
+          "min": 0,
+          "median": 24.0,
+          "p90": 107.0,
+          "max": 587,
+          "updates_without_alert": 55,
+          "updates": 756
+        },
+        "cost_per_1000": 72.21421746575633,
+        "cheapest_cut_of_the_week": 0.10073633769109648,
+        "cheapest_cost_per_1000": 72.01395712731636,
+        "cost_of_the_list_per_1000": 87.74712210619569,
+        "cost_of_never_alerting_per_1000": 117.8056897695818,
+        "later_days": {
+          "cut_with_the_lowest_cost_on_10_and_11_nov": 0.08911146493809029,
+          "cost_per_1000_tuned_cut": 90.17759219013222,
+          "cost_per_1000_course_cut": 90.120642175711,
+          "cost_per_1000_best_cut_in_hindsight": 89.47582104468371,
+          "cost_per_1000_list": 103.05196964380521
+        },
+        "later_days_map_fitted_to_full_convergence": {
+          "cut_with_the_lowest_cost_on_10_and_11_nov": 0.09002353940622793,
+          "cost_per_1000_tuned_cut": 90.17759219013222,
+          "cost_per_1000_course_cut": 90.09675991159888
+        },
+        "later_days_first_version_daywise_maps": {
+          "cut_with_the_lowest_cost_on_10_and_11_nov": 0.0923628903159243,
+          "cost_per_1000_tuned_cut": 90.28965512173524,
+          "cost_per_1000_course_cut": 90.39988095609888
+        }
+      },
+      "20": {
+        "alerts": 62303,
+        "TP": 9674,
+        "FP": 52629,
+        "FN": 4209,
+        "precision": 0.15527342182559428,
+        "recall": 0.6968234531441331,
+        "course_cut": 0.047619047619047616,
+        "per_update": {
+          "mean": 82.41137566137566,
+          "min": 0,
+          "median": 46.0,
+          "p90": 192.5,
+          "max": 911,
+          "updates_without_alert": 24,
+          "updates": 756
+        },
+        "cost_per_1000": 116.09074848150053,
+        "cheapest_cut_of_the_week": 0.04952182092330082,
+        "cheapest_cost_per_1000": 115.72332167410855,
+        "cost_of_the_list_per_1000": 159.75598786897544,
+        "cost_of_never_alerting_per_1000": 235.6113795391636,
+        "later_days": {
+          "cut_with_the_lowest_cost_on_10_and_11_nov": 0.05159745643753674,
+          "cost_per_1000_tuned_cut": 147.0173807769819,
+          "cost_per_1000_course_cut": 146.74181619107281,
+          "cost_per_1000_best_cut_in_hindsight": 146.45155482724857,
+          "cost_per_1000_list": 190.05689490150405
+        },
+        "later_days_map_fitted_to_full_convergence": {
+          "cut_with_the_lowest_cost_on_10_and_11_nov": 0.05212113782352113,
+          "cost_per_1000_tuned_cut": 147.0173807769819,
+          "cost_per_1000_course_cut": 146.67384359321522
+        },
+        "later_days_first_version_daywise_maps": {
+          "cut_with_the_lowest_cost_on_10_and_11_nov": 0.053020335454001956,
+          "cost_per_1000_tuned_cut": 146.84469363647887,
+          "cost_per_1000_course_cut": 146.88143558126677
+        }
+      },
+      "50": {
+        "alerts": 122516,
+        "TP": 11463,
+        "FP": 111053,
+        "FN": 2420,
+        "precision": 0.09356328969277482,
+        "recall": 0.8256860909025426,
+        "course_cut": 0.0196078431372549,
+        "per_update": {
+          "mean": 162.05820105820106,
+          "min": 0,
+          "median": 97.0,
+          "p90": 397.5,
+          "max": 1211,
+          "updates_without_alert": 8,
+          "updates": 756
+        },
+        "cost_per_1000": 196.91106913563905,
+        "cheapest_cut_of_the_week": 0.020424922404290547,
+        "cheapest_cost_per_1000": 196.5054570942225,
+        "cost_of_the_list_per_1000": 375.78258515731466,
+        "cost_of_never_alerting_per_1000": 589.0284488479091,
+        "later_days": {
+          "cut_with_the_lowest_cost_on_10_and_11_nov": 0.021952484650324094,
+          "cost_per_1000_tuned_cut": 254.75394838124177,
+          "cost_per_1000_course_cut": 251.83663796508415,
+          "cost_per_1000_best_cut_in_hindsight": 250.37247146528713,
+          "cost_per_1000_list": 451.07167067460045
+        },
+        "later_days_map_fitted_to_full_convergence": {
+          "cut_with_the_lowest_cost_on_10_and_11_nov": 0.022164840700272127,
+          "cost_per_1000_tuned_cut": 254.75394838124177,
+          "cost_per_1000_course_cut": 251.96707186908114
+        },
+        "later_days_first_version_daywise_maps": {
+          "cut_with_the_lowest_cost_on_10_and_11_nov": 0.02690738761049934,
+          "cost_per_1000_tuned_cut": 259.2989269515025,
+          "cost_per_1000_course_cut": 251.1514006947902
+        }
+      }
+    },
+    "same_number_of_alerts_as_the_list": {
+      "alerts": 23944,
+      "cut_on_the_raw_score": 0.5880199808958507,
+      "as_corrected_probability": 0.12537293888792353,
+      "implied_r": 6.976202910054973,
+      "as_corrected_probability_daywise_maps": 0.12655571367669488,
+      "implied_r_daywise_maps": 6.9016582574426195,
+      "per_update": {
+        "mean": 31.67195767195767,
+        "min": 0,
+        "median": 17.0,
+        "p90": 78.5,
+        "max": 408,
+        "updates_without_alert": 80,
+        "updates": 756
+      },
+      "TP": 6983,
+      "FP": 16961,
+      "FN": 6900,
+      "precision": 0.2916388239224858,
+      "recall": 0.5029892674493985
+    },
+    "mean_of_the_map_below_the_observed_rate": {
+      "two_day_map_default_stopping_rule": 0.00818041040308004,
+      "two_day_map_full_convergence": -2.0388053467712552e-09,
+      "frozen_map_on_the_validation_week": 0.007667762716344506
+    }
+  },
   "other_class_kept": {
     "0.05": {
       "fit_rows": 273457,

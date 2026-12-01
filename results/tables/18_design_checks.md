@@ -130,3 +130,48 @@ A link is "new" when it was not on the list 5 min earlier. Per hour: over the 1,
 | 1% | 16.1 | 11.1 | 134 | 29.9% | 29.6% | 30.6% |
 | 2% | 31.7 | 19.5 | 234 | 22.5% | 22.1% | 23.2% |
 
+## 8. The course's way to set a threshold, step by step (the frozen forest, validation week, training roads)
+
+The course sets a threshold from the costs of the two errors (notes, sections 4.5 and 9.4.3; lectures of week 3 and week 4): alert when the probability p is above C_FP / (C_FP + C_FN). The reason: alerting on a link costs C_FP x (1 - p) on average (the alert is false with probability 1 - p), and not alerting costs C_FN x p (the onset is missed with probability p); alerting is the cheaper of the two when p > C_FP / (C_FP + C_FN). With a false alarm as the unit and a miss costing r false alarms, the cut is 1 / (1 + r). It needs a probability that can be trusted and one number from the user, r. Nothing is tuned.
+
+**Step 1. A probability that can be trusted.** The forest's score is corrected by a two-number map fitted on the three other validation days (so no row is corrected with a map that saw it). The rows between two neighbouring cuts:
+
+| corrected probability | rows | mean probability | observed onset rate |
+|---|---|---|---|
+| 0.000 to 0.020 | 1,055,950 | 0.2% | 0.2% |
+| 0.020 to 0.048 | 60,213 | 3.1% | 3.0% |
+| 0.048 to 0.091 | 28,526 | 6.5% | 6.0% |
+| 0.091 to 0.167 | 16,171 | 12.2% | 12.0% |
+| 0.167 to 0.500 | 15,103 | 27.3% | 28.2% |
+| 0.500 to 1.000 | 2,503 | 64.5% | 69.7% |
+
+**Step 2. The cut, and whether any other cut is cheaper.** Cost = false alarms + r x misses, per 1,000 rows. "Cheapest cut": of all possible cuts on the same probability, the one with the lowest cost on this week (found after the fact).
+
+| r (a miss costs r false alarms) | the course's cut, 1 / (1 + r) | alerts per update (over the 756 updates with data) | lowest to highest | updates without an alert | hits | false alarms | misses | precision | recall | cost with the course's cut | cost with the cheapest cut | the cheapest cut | cost of the top-2% list | cost of never alerting |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 0.500 | 3.3 | 0 to 30 | 360 | 1,745 | 758 | 12,138 | 69.7% | 12.6% | 10.94 | 10.93 | 0.489 | 22.94 | 11.78 |
+| 5 | 0.167 | 23.3 | 0 to 314 | 112 | 6,011 | 11,595 | 7,872 | 34.1% | 43.3% | 43.24 | 43.22 | 0.160 | 51.74 | 58.90 |
+| 10 | 0.091 | 44.7 | 0 to 587 | 55 | 7,955 | 25,822 | 5,928 | 23.6% | 57.3% | 72.21 | 72.01 | 0.101 | 87.75 | 117.81 |
+| 20 | 0.048 | 82.4 | 0 to 911 | 24 | 9,674 | 52,629 | 4,209 | 15.5% | 69.7% | 116.09 | 115.72 | 0.050 | 159.76 | 235.61 |
+| 50 | 0.020 | 162.1 | 0 to 1,211 | 8 | 11,463 | 111,053 | 2,420 | 9.4% | 82.6% | 196.91 | 196.51 | 0.020 | 375.78 | 589.03 |
+
+At every r the course's cut costs at most 0.32% more than the cheapest cut that could be found on this week after the fact.
+
+**Step 3. Derived or tuned?** Everything from the two earlier days only: one map fitted on 10 and 11 Nov, and the cut with the lowest cost on those two days. The map and both cuts are then used on 12 and 13 Nov. Cost per 1,000 rows of 12 and 13 Nov.
+
+| r | cut tuned on 10 and 11 Nov | its cost on 12 and 13 Nov | the course's cut | its cost on 12 and 13 Nov | the course's cut with the map fitted to full convergence: its cost | the cheapest cut of 12 and 13 Nov, found after the fact | cost of the top-2% list |
+|---|---|---|---|---|---|---|---|
+| 1 | 0.492 | 12.35 | 0.500 | 12.33 | 12.33 | 12.28 | 24.75 |
+| 5 | 0.164 | 52.54 | 0.167 | 52.44 | 52.54 | 52.30 | 59.55 |
+| 10 | 0.089 | 90.18 | 0.091 | 90.12 | 90.10 | 89.48 | 103.05 |
+| 20 | 0.052 | 147.02 | 0.048 | 146.74 | 146.67 | 146.45 | 190.06 |
+| 50 | 0.022 | 254.75 | 0.020 | 251.84 | 251.97 | 250.37 | 451.07 |
+
+On 12 and 13 Nov the course's cut is as cheap as the tuned cut or cheaper at 5 of the 5 values of r (by up to 1.15%). So a cut that is tuned on earlier days gains nothing worth having over the cut that follows from r.
+
+Two notes on this step. (1) The maps are fitted with scikit-learn's default stopping rule, here as in `07` and `16`. It stops a little early: the mean of the two-day map is 0.8% below the observed rate of its own two days, and the mean of the frozen map 0.8% below that of the validation week. No ranking depends on this; a cut on the probability does, in the third digit. With the two-day map fitted to full convergence the tuned cut picks the same rows, and the course's cut is as cheap as the tuned cut or cheaper at 5 of the 5 values of r (by up to 1.09%). (2) In a first version of this step every row kept its day-wise map of step 1, whose fit had seen the later days: there the course's cut is as cheap as the tuned cut or cheaper at 3 of the 5 values of r (by up to 3.14%), and where the tuned cut is cheaper it is by 0.12% at most.
+
+**Step 4. Which r a cut with as many alerts as our list stands for.** The frozen list sends 23,944 alerts in the week. One cut on the score that sends as many (`17_error_analysis.md`, section 6: 6,983 hits, 16,961 false alarms; 0 to 408 alerts per update) is a corrected probability of 0.125. By the course's rule that is the cut of a user for whom a miss costs 7.0 false alarms (1 / 0.125 - 1; with the day-wise maps of step 1: 0.127 and 6.9). So the comparison of section 6 in `17_error_analysis.md` is the course's threshold for that r; it was found by matching the number of alerts, not from a stated cost.
+
+Nothing is chosen from this section. Our rule stays the list of fixed size, frozen before the test week.
+
