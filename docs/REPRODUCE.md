@@ -151,12 +151,13 @@ of the test week at the frozen alert rule, worked out from the saved result file
 the validation week what happened after each false alarm, the results by hour, and a threshold compared with our
 list of fixed size. It reads no test-week row and changes no frozen file.
 
-`18_design_checks.py` (about 55 minutes, any time after `07`; 2 minutes when `results/tables/18_design_cache.json` is there) asks of
+`18_design_checks.py` (about 55 minutes, any time after `07` and `16`; 2 minutes when `results/tables/18_design_cache.json` is there) asks of
 our choices whether the other way would have been better, on the training and validation days: a majority vote of the
 forest's trees against the average of their probabilities, the number of trees (out-of-bag error and validation score),
 how much of the other class is kept for the fit, the usual threshold from the ROC curve, the two models together, boosted
-trees as one benchmark outside the proposal, and how many links on the list are new at each update. Nothing is chosen
-from it, and it changes no frozen file.
+trees as one benchmark outside the proposal, how many links on the list are new at each update, and the course's way
+to set a probability threshold, step by step (the cut from the costs of the two errors, whether any other cut is
+cheaper, and which cost ratio our frozen list stands for). Nothing is chosen from it, and it changes no frozen file.
 
 ## Parts 2 to 4: the files
 
