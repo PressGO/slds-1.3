@@ -55,7 +55,9 @@ needs the inputs of 02), then 04 to 09.
 | `18_design_checks.py` | Why this way, and would the other way be better? Checks on the training and validation days, with the frozen forest: a majority vote of the trees against the average of their probabilities; the out-of-bag error and the validation score by number of trees; the forest fitted with 5%, 10%, 20% and 40% of the other class (new fits, 150 trees); the usual threshold from the ROC curve; the two models together (both lists, either list, the mean of the two probabilities); boosted trees as one benchmark outside the proposal; how many links on the list are new at each update; and the course's way to set a probability threshold, step by step (the cut from the costs of the two errors, whether any other cut is cheaper, and which cost ratio our frozen list stands for; it reads the table of `16`). Nothing is chosen from it and no frozen file changes. Its refits are kept in `results/tables/18_design_cache.json` | train and validation | 55 min (2 min with the cache) |
 | `check_lassofit.py` | Our lasso solver against scikit-learn's | train days 16 to 23 Oct | 1.5 h |
 
-Scripts 14 to 17 are supporting checks. They change no frozen file. Run 14 and 15 before 16; run 17 after 07 and 10.
+Scripts 14 to 18 are supporting checks. They change no frozen file. Run 14 and 15 before 16; run 17 after 07 and 10;
+run 18 after 07 and 16. In `settings.py` the validation days start on Sat 7 Nov; only weekdays are scored, so the
+validation week is Mon 9 to Fri 13 Nov.
 
 Shared code:
 

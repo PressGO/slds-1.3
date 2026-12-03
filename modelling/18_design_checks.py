@@ -296,7 +296,7 @@ sec[5] += md_table([[name, f"{r['alerts']:,}", f"{r['alerts'] / n_upd:.1f}", f"{
     ["list", "alerts", "alerts per update", "hits", "precision", "recall"])
 sec[5] += ["", "A link that both models name is right more often, but only because that list is shorter: the forest's own list of the same "
            "size does as well. Agreement marks the top of the forest's list; it adds nothing to it.", "",
-           "**One score from both models.** The corrected probabilities come from maps fitted on this same week.", ""]
+           "**One score from both models.** The corrected probabilities come from maps fitted on this same week. This is a fixed average. Stacking (notes, section 9.6), where a second model learns from out-of-fold predictions how to combine the scores, was not fitted.", ""]
 sec[5] += md_table([[name, f4(r["pr_auc"]), f"{r['top_share_list']['TP']:,}", f"{r['top_share_list']['precision']:.1%}", f"{r['top_share_list']['recall']:.1%}"]
                     for name, r in tog["one_score"].items()], ["score", "PR-AUC", "hits at the top 2%", "precision", "recall"])
 mean_p = tog["one_score"]["mean of the two corrected probabilities"]
@@ -428,7 +428,7 @@ out["threshold_from_costs"] = {"rows": N_m, "onsets": int(y_m.sum()), "rows_betw
 log(f"   threshold from costs: the list's number of alerts is the cut p > {p_same:.3f}, r = {implied['implied_r']:.1f} "
     f"(day-wise maps: {p_same_cv:.3f}, r = {implied['implied_r_daywise_maps']:.1f})")
 sec[8] = ["## 8. The course's way to set a threshold, step by step (the frozen forest, validation week, training roads)", "",
-          "The course sets a threshold from the costs of the two errors (notes, sections 4.5 and 9.4.3; lectures of week 3 and week 4): "
+          "The course sets a threshold from the costs of the two errors (notes, sections 4.5 and 9.4.3; see also the lectures of week 3 and week 4 on the smallest expected loss): "
           "alert when the probability p is above C_FP / (C_FP + C_FN). The reason: alerting on a link costs C_FP x (1 - p) on average "
           "(the alert is false with probability 1 - p), and not alerting costs C_FN x p (the onset is missed with probability p); "
           "alerting is the cheaper of the two when p > C_FP / (C_FP + C_FN). With a false alarm as the unit and a miss costing r false "

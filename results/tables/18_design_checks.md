@@ -85,7 +85,7 @@ Trees are grown one by one, so the time grows with their number: 400 trees on 10
 
 A link that both models name is right more often, but only because that list is shorter: the forest's own list of the same size does as well. Agreement marks the top of the forest's list; it adds nothing to it.
 
-**One score from both models.** The corrected probabilities come from maps fitted on this same week.
+**One score from both models.** The corrected probabilities come from maps fitted on this same week. This is a fixed average. Stacking (notes, section 9.6), where a second model learns from out-of-fold predictions how to combine the scores, was not fitted.
 
 | score | PR-AUC | hits at the top 2% | precision | recall |
 |---|---|---|---|---|
@@ -132,7 +132,7 @@ A link is "new" when it was not on the list 5 min earlier. Per hour: over the 1,
 
 ## 8. The course's way to set a threshold, step by step (the frozen forest, validation week, training roads)
 
-The course sets a threshold from the costs of the two errors (notes, sections 4.5 and 9.4.3; lectures of week 3 and week 4): alert when the probability p is above C_FP / (C_FP + C_FN). The reason: alerting on a link costs C_FP x (1 - p) on average (the alert is false with probability 1 - p), and not alerting costs C_FN x p (the onset is missed with probability p); alerting is the cheaper of the two when p > C_FP / (C_FP + C_FN). With a false alarm as the unit and a miss costing r false alarms, the cut is 1 / (1 + r). It needs a probability that can be trusted and one number from the user, r. Nothing is tuned.
+The course sets a threshold from the costs of the two errors (notes, sections 4.5 and 9.4.3; see also the lectures of week 3 and week 4 on the smallest expected loss): alert when the probability p is above C_FP / (C_FP + C_FN). The reason: alerting on a link costs C_FP x (1 - p) on average (the alert is false with probability 1 - p), and not alerting costs C_FN x p (the onset is missed with probability p); alerting is the cheaper of the two when p > C_FP / (C_FP + C_FN). With a false alarm as the unit and a miss costing r false alarms, the cut is 1 / (1 + r). It needs a probability that can be trusted and one number from the user, r. Nothing is tuned.
 
 **Step 1. A probability that can be trusted.** The forest's score is corrected by a two-number map fitted on the three other validation days (so no row is corrected with a map that saw it). The rows between two neighbouring cuts:
 

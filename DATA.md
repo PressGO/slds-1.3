@@ -113,6 +113,9 @@ Every step is a function in `analysis/data_steps.py`; `docs/data_rules.md` state
   - A train day is part of its own normal level, so its labels are a little easier than on new days;
     `extra/train_lodo.parquet` exists to check this.
 - **Sampling:** two collectors on one PC. A gap of both at once loses those updates for good.
+- **Late arrival:** our data arrive a median of 4 minutes after the update time (section 6), and the table is built
+  afterwards from everything that arrived. So a warning "15 minutes ahead" of the update time is about 11 minutes
+  ahead in practice, and a live system would have fewer links to score at each update than this table has.
 - **Incidents** are not observed in the inputs. Accidents and breakdowns are saved only to interpret results.
 
 ## 9. Confidential or personal information
