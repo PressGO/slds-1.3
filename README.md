@@ -6,7 +6,8 @@ Team: Aveline, Liam, Juan Peng, Ronnie
 **Question.** For traffic-operations staff: can recent speeds on an expressway link and its neighbouring links,
 together with rainfall and time of day, predict whether that link will have an unusual slowdown 15 minutes later?
 
-**Answer.** Yes, partly. On the test week (16-20 Nov 2026, settings frozen before it was opened):
+**Answer.** Yes, partly. On the test week (16-20 Nov 2026, settings frozen before it was opened; the table is its one
+reported run):
 
 | Score | PR-AUC, roads used for training | PR-AUC, two expressways never trained on |
 |---|---|---|
@@ -17,6 +18,11 @@ together with rainfall and time of day, predict whether that link will have an u
 
 The models say well where a slowdown that has started will spread. They rarely foresee one that starts on a clear
 road. A score that only guesses would reach 0.0125.
+
+Two things to know about these numbers. The interval comes from 5 test days only (whole days are resampled), so
+it is rough. The test week was read three times, and `results/TEST_OPENED.log` lists all three: the run reported
+here, and two later looks from which nothing was chosen and nothing is reported (a read-only curve, and an
+exploratory forest refitted on the 20 training and validation days with extra inputs).
 
 ## Start here
 
