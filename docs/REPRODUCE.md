@@ -132,22 +132,27 @@ steps above in order; about 4.5 hours). Both runs gave the same picture:
 - The test week was not read in these runs.
 - "Alerts per update" is counted in two ways. `07_validation.md` and `16_classifiers_and_roc.md` divide by 768 (4
   days of 192 update times). Tables 17 and 18 divide by the 756 update times that exist in the validation week (the
-  second collector was down for a while on 12 Nov). So the top-2% list is 31.2 links in the first two and 31.7 in
-  the others.
+  second collector was down for a while on 12 Nov). So the top-2% list is 31.2 links in `07_validation.md` and 31.7 in tables 17 and 18, and the alerts per update at
+  the five thresholds are a little lower in `16_classifiers_and_roc.md` (22.9 to 159.5) than in table 18 (23.3 to
+  162.1).
 
 **The test week.** The settings and a hash of every model file were frozen on 25 Nov 2026 (`results/freeze.json`).
 The test week was then scored by `modelling/10_test.py` on 26 Nov (`results/tables/10_test.md`); this one run is
 what we report. The test week was read three times in all, and `results/TEST_OPENED.log` lists them: the reported
 run, and two later looks on the same day from which nothing was chosen and nothing is reported (a read-only curve of
-the forest's score by number of trees, and an exploratory variant with extra inputs that is not in this repository).
+the forest's score by number of trees, and an exploratory forest refitted on the 20 training and validation days with extra inputs, which is not in this
+repository).
 
 How far this can be checked from the repository:
 - The order of the freeze and the test rests on the time stamps in `results/freeze.json` and
-  `results/TEST_OPENED.log` and on the file hashes in the freeze record, which `10_test.py` checks before it scores.
-  It cannot be checked from the git history: the modelling scripts were first committed on 28 Nov, after the test
+  `results/TEST_OPENED.log` and on the model-file hashes in the freeze record, which `10_test.py` checks before it
+  scores.
+  It cannot be checked from the git history: the numbered modelling scripts (01 to 13) were first committed on 28 Nov, after the test
   run, and there is no `plan-freeze` tag (the test week was opened with `OPEN_TEST_WEEK=yes`, as `10_test.md` says).
 - The log is partly written by hand. `build_test_data.sh` wrote the time of the first line; we wrote the wording of
-  that line and the two later lines. `10_test.py` and `11_diagnostics.py` add no line. `DRY_RUN=1` runs the test script on the validation week instead.
+  that line and the two later lines. `10_test.py` and `11_diagnostics.py` add no line.
+
+`DRY_RUN=1` runs the test script on the validation week instead.
 
 **When to run scripts 03 to 09.** They fit the models and write the model files again.
 - In a folder that already holds the frozen models (`work/models/`): do not run them. The test script would then stop,

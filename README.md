@@ -21,7 +21,8 @@ road. A score that only guesses would reach 0.0125.
 
 Two things to know about these numbers. The interval comes from 5 test days only (whole days are resampled), so
 it is rough. The test week was read three times, and `results/TEST_OPENED.log` lists all three: the run reported
-here, and two later looks from which nothing was chosen and nothing is reported.
+here, and two later looks from which nothing was chosen and nothing is reported (a read-only curve, and an
+exploratory forest refitted on the 20 training and validation days with extra inputs).
 
 ## Start here
 

@@ -56,8 +56,8 @@ needs the inputs of 02), then 04 to 09.
 | `check_lassofit.py` | Our lasso solver against scikit-learn's | train days 16 to 23 Oct | 1.5 h |
 
 Scripts 14 to 18 are supporting checks. They change no frozen file. Run 14 and 15 before 16; run 17 after 07 and 10;
-run 18 after 07 and 16. In `settings.py` the validation days start on Sat 7 Nov; only weekdays are scored, so the
-validation week is Mon 9 to Fri 13 Nov.
+run 18 after 07 and 16. In `settings.py` the validation days start on Sat 7 Nov; only weekdays that are not
+public holidays are scored, so the validation days are Tue 10 to Fri 13 Nov (Mon 9 Nov is a public holiday).
 
 Shared code:
 

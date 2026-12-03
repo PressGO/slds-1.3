@@ -43,8 +43,8 @@ ADDED ON 1 DEC, AFTER THE RESULTS OF (a) TO (d) HAD BEEN SEEN (each rule was wri
 
 ADDED ON 1 DEC, 23:50, AFTER THE RESULTS OF (a) TO (h) HAD BEEN SEEN (the rule was written before the part was run):
 (i) THE COURSE'S WAY TO SET A THRESHOLD, STEP BY STEP. The course sets a threshold from the costs of the two errors:
-    alert when the probability is above C_FP / (C_FP + C_FN) (notes, sections 4.5, 6.4 and 9.4.3; lectures of week 3
-    and week 4), which is 1 / (1 + r) when a missed onset costs r false alarms. 16_classifiers_and_roc.py, section 4,
+    alert when the probability is above C_FP / (C_FP + C_FN) (notes, sections 4.5, 6.4 and 9.4.3; see also the
+    lectures of week 3 and week 4), which is 1 / (1 + r) when a missed onset costs r false alarms. 16_classifiers_and_roc.py, section 4,
     gives the confusion matrix at these cuts. Here we show how the cut is obtained and whether it is the right one,
     on the forest's saved score, validation week, training roads, with the probability corrected by a Platt map that
     is fitted on the three other validation days (the same as in 16):
