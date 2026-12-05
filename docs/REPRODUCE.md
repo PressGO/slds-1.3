@@ -113,11 +113,15 @@ On a system without `systemd-run` (macOS, Windows), run the scripts of `run_all.
 including its choice of `max_features` 0.6 (Part 3 notebook, section 5). The Part 3 notebook fits the grid afresh. Delete the
 file to tune again with the scripts: the tie rule then picks 0.35, and the numbers after it change a little.
 
-**What a new run gives.** We ran everything on a new copy of this repository twice: on 28-29 Nov 2026, and again on
-29 Nov 2026 after the folders were tidied and the notebooks simplified (each time a new Python environment and the
-steps above in order; about 4.5 hours). Both runs gave the same picture:
+**What a new run gives.** We ran everything on a new copy of this repository three times: on 28-29 Nov 2026, on
+29 Nov 2026 after the folders were tidied and the notebooks simplified, and on 4 Dec 2026 with scripts 17 and 18
+added (each time a new Python environment and the steps above in order; about 4.5 hours). The runs gave the same
+picture:
 - The model tables built from the raw files are the same files, byte for byte, as the published ones.
-- The new environment has the package versions of `requirements.lock.txt`.
+- The new environment has the package versions of `requirements.lock.txt` (on 4 Dec, 8 of 108 packages were one
+  patch version newer).
+- The forest for the 30-minute horizon, a secondary result, differs a little between runs (PR-AUC 0.2320 against
+  0.2313; at most 0.005 in one precision figure).
 - Both baselines, the lasso and the main forest give the same validation scores as the saved results (the largest
   difference is below 0.000000001). The Part 3 notebook checks this itself and stops if it is not so.
 - The Part 1 and Part 2 notebooks print the same text as the saved ones.

@@ -15,4 +15,4 @@ Also to confirm before submission:
 
 - [ ] Every member has read the whole package and can explain any part of it (brief, sections 5 and 9).
 - [ ] Every member speaks in the presentation.
-- [ ] `AI_USE.md` is complete: every `[name]` and `[date]` is filled in and both confirmations are ticked.
+- [ ] Every member has read `AI_USE.md` and agrees with it.
