@@ -81,6 +81,6 @@ data accessed from data.gov.sg, which are made available under the terms of the 
 - `DATA.md`: the data sheet (sources, licence, unit, rules, checks, limitations)
 - `docs/DECISIONS.md`: the dated decisions
 - `AI_USE.md`: how AI tools were used and how the output was checked
-- `docs/CONTRIBUTIONS.md`: who did what [TEAM: to fill in]
+- `docs/CONTRIBUTIONS.md`: the team members
 
 The report is submitted separately and is not in this repository.
